@@ -11,6 +11,10 @@
 - [CLAUDE.md](CLAUDE.md) — правила для AI-агента
 - [docs/PLAN.md](docs/PLAN.md) — план работы
 
+## Домашка 1: наивная версия
+- [naive/](naive/) — сайт, сделанный одной фразой, без исправлений
+- [docs/naive.md](docs/naive.md) — скриншот и 10 проблем
+
 ## Запуск
 ```
 npx serve .
