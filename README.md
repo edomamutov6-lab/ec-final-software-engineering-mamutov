@@ -15,6 +15,11 @@
 - [naive/](naive/) — сайт, сделанный одной фразой, без исправлений
 - [docs/naive.md](docs/naive.md) — скриншот и 10 проблем
 
+## Домашка 2: скиллы
+- [docs/skills.md](docs/skills.md) — 3 скилла (frontend-design, web-design-guidelines, webapp-testing) и сравнение «до/после»
+- [naive-skill/](naive-skill/) — тот же промпт, что в наивной версии, но со скиллом frontend-design
+- Скиллы лежат в `.claude/skills/` и `.agents/skills/`
+
 ## Запуск
 ```
 npx serve .
