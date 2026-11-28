@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Защита проекта — E|C Software Engineering</title>
+  <meta name="description" content="Финальный проект Web & Internet Technologies: сайт направления Software Engineering, наивная версия, скиллы и пакет проекта.">
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.png" alt="" width="40" height="40">
+        <span><b>Light Academy</b><small>College of Engineering</small></span>
+      </a>
+      <nav class="top__nav" aria-label="Разделы">
+        <a href="#result">Итог</a>
+        <a href="#path">Путь</a>
+        <a href="#package">Пакет проекта</a>
+        <a href="#skills">Скиллы</a>
+        <a href="#check">Проверка</a>
+      </nav>
+      <a class="btn btn--yellow" href="https://github.com/edomamutov6-lab/ec-software-engineering" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro wrap">
+      <p class="intro__meta">Web &amp; Internet Technologies · финальный проект</p>
+      <h1>Сайт направления Software Engineering</h1>
+      <p class="intro__lead">Как одна фраза «сделай сайт» превратилась в проект, который можно проверить: требования, брендбук, правила для агента и скиллы.</p>
+      <dl class="who">
+        <div><dt>Автор</dt><dd>Mamutov Eldiyar</dd></div>
+        <div><dt>Группа</dt><dd>SE-1-25</dd></div>
+        <div><dt>Стек</dt><dd>HTML, CSS, JavaScript</dd></div>
+        <div><dt>Агент</dt><dd>Claude Code</dd></div>
+      </dl>
+      <ul class="stats">
+        <li><b>3</b><span>версии сайта</span></li>
+        <li><b>10</b><span>проблем найдено</span></li>
+        <li><b>3</b><span>скилла</span></li>
+        <li><b>16+</b><span>коммитов</span></li>
+      </ul>
+    </section>
+
+    <!-- Итог -->
+    <section class="block block--dark" id="result">
+      <div class="wrap result">
+        <div class="result__text">
+          <h2>Итоговый сайт</h2>
+          <p>Сделан по пакету проекта: каждый факт на сайте взят из <code>docs/SRS.md</code>, цвета и шрифты из <code>docs/BRAND.md</code>.</p>
+          <ul class="ticks">
+            <li>11 разделов: программа, преимущества, достижения, стоимость, поступление, FAQ, заявка, контакты</li>
+            <li>Реальные факты: 3 года, ноутбук, цены и скидки, адрес и телефон</li>
+            <li>Фирменные цвета логотипа, шрифты Unbounded и Manrope</li>
+            <li>Адаптив 375–1440px, форма с проверкой полей и отправкой в WhatsApp или на email</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn--yellow" href="../index.html">Открыть сайт</a>
+            <a class="btn btn--ghost-dark" href="https://github.com/edomamutov6-lab/ec-software-engineering/blob/main/index.html" target="_blank" rel="noopener">Код</a>
+          </div>
+        </div>
+        <a class="shot shot--big" href="../index.html">
+          <img src="../docs/img/final.jpg" alt="Итоговый сайт: первый экран" width="1280" height="810">
+        </a>
+      </div>
+    </section>
+
+    <!-- Путь -->
+    <section class="block" id="path">
+      <div class="wrap">
+        <h2>Как шли к результату</h2>
+        <p class="lead">Три версии одного сайта. Первые две сделал AI-агент в пустой папке по одной фразе: «Сделай сайт для направления Software Engineering колледжа Light Academy».</p>
+
+        <ol class="path">
+          <li class="stage">
+            <div class="stage__head">
+              <span class="stage__num">1</span>
+              <div><h3>Наивная версия</h3><p class="stage__tag">Урок 1 · одна фраза, без правок</p></div>
+            </div>
+            <a class="shot" href="../naive/"><img src="../docs/img/before.jpg" alt="Наивная версия сайта" width="1280" height="800" loading="lazy"></a>
+            <ul class="minus">
+              <li>Выдумал программу: Python, React, мобильная разработка</li>
+              <li>Неправда: «свой ноутбук не обязателен»</li>
+              <li>Нет цены, срока, контактов, логотипа</li>
+              <li>Эмодзи, градиенты, системный шрифт</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn--dark" href="../naive/">Открыть</a>
+              <a class="btn btn--ghost" href="https://github.com/edomamutov6-lab/ec-software-engineering/blob/main/docs/naive.md" target="_blank" rel="noopener">10 проблем</a>
+            </div>
+          </li>
+
+          <li class="stage">
+            <div class="stage__head">
+              <span class="stage__num">2</span>
+              <div><h3>Со скиллом frontend-design</h3><p class="stage__tag">Урок 2 · та же фраза + скилл</p></div>
+            </div>
+            <a class="shot" href="../naive-skill/"><img src="../docs/img/after.jpg" alt="Версия со скиллом frontend-design" width="1280" height="810" loading="lazy"></a>
+            <ul class="plus">
+              <li>Своя идея: призма раскладывает луч на специализации</li>
+              <li>Нет эмодзи и шаблонных градиентов, подобраны шрифты</li>
+            </ul>
+            <ul class="minus">
+              <li>Контент снова выдуман: «2 года 10 месяцев», тест, диплом</li>
+              <li>Снова нет цены, контактов, логотипа</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn--dark" href="../naive-skill/">Открыть</a>
+              <a class="btn btn--ghost" href="https://github.com/edomamutov6-lab/ec-software-engineering/blob/main/docs/skills.md" target="_blank" rel="noopener">Сравнение</a>
+            </div>
+          </li>
+
+          <li class="stage stage--final">
+            <div class="stage__head">
+              <span class="stage__num">3</span>
+              <div><h3>По пакету проекта</h3><p class="stage__tag">SRS + BRAND + CLAUDE.md + скиллы</p></div>
+            </div>
+            <a class="shot" href="../index.html"><img src="../docs/img/final.jpg" alt="Итоговый сайт" width="1280" height="810" loading="lazy"></a>
+            <ul class="plus">
+              <li>Только проверенные факты из SRS, ничего не выдумано</li>
+              <li>Дизайн по брендбуку и логотипу колледжа</li>
+              <li>Проверен скиллом web-design-guidelines, исправлено 5 замечаний</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn--yellow" href="../index.html">Открыть</a>
+            </div>
+          </li>
+        </ol>
+
+        <p class="conclusion"><b>Вывод.</b> Скилл отвечает за то, <em>как</em> выглядит сайт. SRS отвечает за то, <em>что</em> на нём написано. Нужны оба.</p>
+      </div>
+    </section>
+
+    <!-- Пакет проекта -->
+    <section class="block block--soft" id="package">
+      <div class="wrap">
+        <h2>Пакет проекта</h2>
+        <p class="lead">Файлы, которые агент читает сам. Нажмите, чтобы открыть на GitHub.</p>
+        <div class="docs">
+          <a class="doc" href="https://github.com/edomamutov6-lab/ec-software-engineering/blob/main/docs/SRS.md" target="_blank" rel="noopener">
+            <code>docs/SRS.md</code><b>Требования</b><span>Для кого сайт, разделы, форма и список проверенных фактов</span>
+          </a>
+          <a class="doc" href="https://github.com/edomamutov6-lab/ec-software-engineering/blob/main/docs/BRAND.md" target="_blank" rel="noopener">
+            <code>docs/BRAND.md</code><b>Брендбук</b><span>Цвета из логотипа, шрифты, контраст, компоненты</span>
+          </a>
+          <a class="doc" href="https://github.com/edomamutov6-lab/ec-software-engineering/blob/main/css/tokens.css" target="_blank" rel="noopener">
+            <code>css/tokens.css</code><b>Design tokens</b><span>Все цвета и размеры в одном файле</span>
+          </a>
+          <a class="doc" href="https://github.com/edomamutov6-lab/ec-software-engineering/blob/main/CLAUDE.md" target="_blank" rel="noopener">
+            <code>CLAUDE.md</code><b>Правила для агента</b><span>Стек, папки, что можно и что нельзя</span>
+          </a>
+          <a class="doc" href="https://github.com/edomamutov6-lab/ec-software-engineering/blob/main/docs/PLAN.md" target="_blank" rel="noopener">
+            <code>docs/PLAN.md</code><b>План</b><span>Задачи по шагам и их статус</span>
+          </a>
+          <a class="doc" href="https://github.com/edomamutov6-lab/ec-software-engineering/tree/main/.claude/skills" target="_blank" rel="noopener">
+            <code>.claude/skills/</code><b>Скиллы</b><span>Инструкции для агента, лежат в репозитории</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Скиллы -->
+    <section class="block" id="skills">
+      <div class="wrap">
+        <h2>Скиллы</h2>
+        <p class="lead">Перед установкой каждый <code>SKILL.md</code> и все скрипты прочитаны. Подробно в <a href="https://github.com/edomamutov6-lab/ec-software-engineering/blob/main/docs/skills.md" target="_blank" rel="noopener">docs/skills.md</a>.</p>
+        <div class="table-wrap">
+          <table class="skills">
+            <thead><tr><th>Скилл</th><th>Откуда</th><th>Что сделал в проекте</th><th>Скрипты</th></tr></thead>
+            <tbody>
+              <tr><td><b>frontend-design</b></td><td>anthropics/skills</td><td>Дал агенту правила дизайна: версия 2 перестала быть шаблонной</td><td>нет</td></tr>
+              <tr><td><b>web-design-guidelines</b></td><td>vercel-labs/agent-skills</td><td>Проверил итоговый сайт и нашёл 5 нарушений (доступность, касания, типографика), все исправлены</td><td>нет</td></tr>
+              <tr><td><b>webapp-testing</b></td><td>anthropics/skills</td><td>Тесты сайта в браузере через Playwright. Нужен Python</td><td><code>with_server.py</code>, проверен</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Проверка -->
+    <section class="block block--soft" id="check">
+      <div class="wrap check">
+        <div>
+          <h2>Как проверить</h2>
+          <p class="lead">Что можно проверить за 5 минут.</p>
+        </div>
+        <ol class="steps">
+          <li><b>Факты.</b> Любой текст на сайте должен быть в разделе 4 <code>docs/SRS.md</code>.</li>
+          <li><b>Дизайн.</b> Цвета и шрифты совпадают с <code>docs/BRAND.md</code> и <code>tokens.css</code>.</li>
+          <li><b>Телефон.</b> F12 → значок телефона → 375px: ничего не разъезжается, меню открывается.</li>
+          <li><b>Форма.</b> Отправить пустую: ошибки под полями. Заполнить: появляются кнопки WhatsApp и email.</li>
+          <li><b>Сравнение.</b> Открыть три версии выше и найти выдуманное в первых двух.</li>
+          <li><b>История.</b> Коммиты на GitHub: одна задача — один коммит.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <span>Mamutov Eldiyar · SE-1-25 · Light Academy College of Engineering</span>
+      <a href="https://github.com/edomamutov6-lab/ec-software-engineering/commits/main" target="_blank" rel="noopener">История коммитов</a>
+    </div>
+  </footer>
+</body>
+</html>

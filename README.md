@@ -5,6 +5,8 @@
 
 **Автор:** Mamutov Eldiyar
 
+> **Для преподавателя:** всё собрано на одной странице — [demo/index.html](demo/index.html): итоговый сайт, три версии «до/после», пакет проекта, скиллы и как проверить.
+
 ## Пакет проекта
 - [docs/SRS.md](docs/SRS.md) — требования и разрешённый контент
 - [docs/BRAND.md](docs/BRAND.md) + [css/tokens.css](css/tokens.css) — дизайн

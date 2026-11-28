@@ -14,7 +14,9 @@ css/tokens.css    — цвета, шрифты, отступы (меняется
 css/style.css     — стили, использует только переменные из tokens.css
 js/main.js        — меню, анимации, форма
 assets/           — логотип и картинки
-docs/             — SRS, BRAND, PLAN
+docs/             — SRS, BRAND, PLAN, naive.md, skills.md
+demo/             — страница для защиты (сводка проекта)
+naive/, naive-skill/ — наивные версии для сравнения, НЕ исправлять
 ```
 
 ## Можно / нельзя
