@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Engineering — Light Academy</title>
+  <meta name="description" content="Направление Software Engineering колледжа Light Academy: три года практики, четыре специализации, реальные проекты с первого курса.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#top" aria-label="Light Academy, на главную">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <path d="M4 26 L16 5 L28 26 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M16 15 L30 11" stroke="var(--ray-1)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M16 15 L30 16" stroke="var(--ray-2)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M16 15 L30 21" stroke="var(--ray-3)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Light Academy</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Меню</button>
+      <nav id="nav" class="nav" aria-label="Разделы">
+        <a href="#tracks">Специализации</a>
+        <a href="#program">Программа</a>
+        <a href="#admission">Поступление</a>
+        <a href="#faq">Вопросы</a>
+        <a class="nav-cta" href="#apply">Подать заявку</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="hero-kicker">Колледж Light Academy, направление Software Engineering</p>
+          <h1>Одна идея.<br>Четыре способа сделать из&nbsp;неё продукт.</h1>
+          <p class="hero-lead">Три года учимся писать код так, как его пишут в командах: с задачами, ревью и релизами. После первого курса выбираете, куда направить свой луч.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#apply">Подать заявку</a>
+            <a class="btn btn-ghost" href="#program">Посмотреть программу</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Срок обучения</dt><dd>2 года 10 месяцев</dd></div>
+            <div><dt>Поступление</dt><dd>после 9 или 11 класса</dd></div>
+            <div><dt>Форма</dt><dd>очная, днём</dd></div>
+          </dl>
+        </div>
+
+        <figure class="prism" aria-labelledby="prism-caption">
+          <svg viewBox="0 0 520 420" role="img" aria-label="Белый луч проходит через призму и раскладывается на четыре специализации">
+            <defs>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#dfe4f3" stop-opacity=".9"/>
+              </linearGradient>
+            </defs>
+            <line class="beam-in" x1="0" y1="250" x2="196" y2="214"/>
+            <g class="rays">
+              <path class="ray" data-track="frontend" d="M226 208 L520 92"  style="--c: var(--ray-1)"/>
+              <path class="ray" data-track="backend"  d="M228 214 L520 178" style="--c: var(--ray-2)"/>
+              <path class="ray" data-track="mobile"   d="M230 220 L520 262" style="--c: var(--ray-3)"/>
+              <path class="ray" data-track="qa"       d="M232 226 L520 346" style="--c: var(--ray-4)"/>
+            </g>
+            <polygon class="glass" points="210,96 314,300 106,300" fill="url(#glass)"/>
+            <g class="ray-labels" aria-hidden="true">
+              <text x="508" y="80"  text-anchor="end">Frontend</text>
+              <text x="508" y="166" text-anchor="end">Backend</text>
+              <text x="508" y="288" text-anchor="end">Mobile</text>
+              <text x="508" y="374" text-anchor="end">QA и DevOps</text>
+            </g>
+          </svg>
+          <figcaption id="prism-caption">Наведите на луч или выберите специализацию ниже</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="tracks" aria-labelledby="tracks-title">
+      <div class="wrap">
+        <h2 id="tracks-title">Специализации</h2>
+        <p class="section-lead">Первый курс общий для всех: алгоритмы, Git, основы веба и баз данных. Со второго курса каждый идёт своим лучом, но проекты делаем вместе, как в настоящей продуктовой команде.</p>
+
+        <ul class="track-list">
+          <li class="track" data-track="frontend" style="--c: var(--ray-1)">
+            <button class="track-head" aria-expanded="false">
+              <span class="track-name">Frontend</span>
+              <span class="track-short">Интерфейсы, которыми пользуются люди</span>
+            </button>
+            <div class="track-body">
+              <p>HTML, CSS, TypeScript, React. Вёрстка по макетам из Figma, доступность, работа с API. К концу курса — свой интерфейс в продакшене.</p>
+              <p class="track-roles">Кем работать: frontend-разработчик, верстальщик, UI-инженер</p>
+            </div>
+          </li>
+          <li class="track" data-track="backend" style="--c: var(--ray-2)">
+            <button class="track-head" aria-expanded="false">
+              <span class="track-name">Backend</span>
+              <span class="track-short">Серверы, данные и логика приложений</span>
+            </button>
+            <div class="track-body">
+              <p>Python и Go, PostgreSQL, REST и очереди сообщений. Проектируем API, пишем тесты, разбираемся, почему сервис падает под нагрузкой.</p>
+              <p class="track-roles">Кем работать: backend-разработчик, инженер баз данных</p>
+            </div>
+          </li>
+          <li class="track" data-track="mobile" style="--c: var(--ray-3)">
+            <button class="track-head" aria-expanded="false">
+              <span class="track-name">Mobile</span>
+              <span class="track-short">Приложения для Android и iOS</span>
+            </button>
+            <div class="track-body">
+              <p>Kotlin и Flutter. Офлайн-режим, push-уведомления, публикация в сторах. Каждый студент выпускает хотя бы одно приложение, которое можно скачать.</p>
+              <p class="track-roles">Кем работать: мобильный разработчик, Flutter-разработчик</p>
+            </div>
+          </li>
+          <li class="track" data-track="qa" style="--c: var(--ray-4)">
+            <button class="track-head" aria-expanded="false">
+              <span class="track-name">QA и DevOps</span>
+              <span class="track-short">Чтобы всё работало и выкатывалось без страха</span>
+            </button>
+            <div class="track-body">
+              <p>Ручное и автоматическое тестирование, Linux, Docker, CI/CD, мониторинг. Именно вы решаете, готов ли релиз командного проекта.</p>
+              <p class="track-roles">Кем работать: QA-инженер, автотестировщик, DevOps-инженер</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="program" aria-labelledby="program-title">
+      <div class="wrap">
+        <h2 id="program-title">Программа по курсам</h2>
+        <p class="section-lead">Около 60% времени — практика. Каждый семестр заканчивается не экзаменом по билетам, а защитой проекта.</p>
+
+        <ol class="timeline">
+          <li>
+            <h3><span class="year">1 курс</span> Фундамент</h3>
+            <p>Программирование на Python, алгоритмы и структуры данных, Git, командная строка, основы HTML и SQL. Английский для разработчиков два раза в неделю.</p>
+            <p class="result">Итог года: консольная игра и первый сайт, опубликованные на GitHub.</p>
+          </li>
+          <li>
+            <h3><span class="year">2 курс</span> Специализация</h3>
+            <p>Выбор одного из четырёх направлений. Углублённые курсы, код-ревью от преподавателей-практиков, работа в парах и мини-командах.</p>
+            <p class="result">Итог года: сервис, сделанный командой из студентов разных специализаций.</p>
+          </li>
+          <li>
+            <h3><span class="year">3 курс</span> Практика и диплом</h3>
+            <p>Производственная практика в IT-компаниях-партнёрах, затем дипломный проект: реальная задача от заказчика, от постановки до релиза.</p>
+            <p class="result">Итог года: диплом, портфолио и рекомендация с места практики.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="week-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="week-title">Как проходит учебная неделя</h2>
+          <p class="section-lead">Занятия с 9:00 до 15:00. После обеда — открытая лаборатория, где можно доделать проект или спросить наставника.</p>
+        </div>
+        <table class="week">
+          <caption class="visually-hidden">Пример расписания студента второго курса</caption>
+          <thead>
+            <tr><th scope="col">День</th><th scope="col">Что делаем</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Пн</th><td>Лекция по специализации и разбор задач спринта</td></tr>
+            <tr><th scope="row">Вт</th><td>Лабораторная работа, английский</td></tr>
+            <tr><th scope="row">Ср</th><td>Командный проект: стендап, разработка, ревью</td></tr>
+            <tr><th scope="row">Чт</th><td>Общеобразовательные предметы, математика</td></tr>
+            <tr><th scope="row">Пт</th><td>Демо результатов недели и встреча с гостем из индустрии</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="admission" aria-labelledby="admission-title">
+      <div class="wrap">
+        <h2 id="admission-title">Как поступить</h2>
+        <p class="section-lead">Опыт программирования не нужен. Мы смотрим на логику и на то, насколько вам интересно разбираться.</p>
+        <ol class="steps">
+          <li>
+            <h3>Заявка</h3>
+            <p>Заполните форму на этой странице. Мы перезвоним в течение двух рабочих дней.</p>
+          </li>
+          <li>
+            <h3>Тест на логику</h3>
+            <p>40 минут, онлайн или в колледже. Задачи на закономерности, без кода и формул.</p>
+          </li>
+          <li>
+            <h3>Собеседование</h3>
+            <p>Короткий разговор с куратором направления: что вам интересно и почему IT.</p>
+          </li>
+          <li>
+            <h3>Документы</h3>
+            <p>Аттестат, паспорт или свидетельство о рождении, фото 3×4 и медицинская справка.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <h2 id="faq-title">Частые вопросы</h2>
+        <div class="faq">
+          <details>
+            <summary>Нужен ли свой ноутбук?</summary>
+            <p>Нет. Во всех аудиториях стоят компьютеры, а лаборатория открыта до 19:00. Свой ноутбук удобен для домашней работы, но не обязателен.</p>
+          </details>
+          <details>
+            <summary>Можно ли сменить специализацию?</summary>
+            <p>Да, до конца первого семестра второго курса. Куратор поможет закрыть разницу в программе.</p>
+          </details>
+          <details>
+            <summary>На каком языке идёт обучение?</summary>
+            <p>Основные предметы — на русском. Документация, задачи в трекере и часть материалов — на английском, поэтому английский входит в программу всех трёх лет.</p>
+          </details>
+          <details>
+            <summary>Что я получу после выпуска?</summary>
+            <p>Диплом о среднем профессиональном образовании, портфолио проектов на GitHub и опыт практики в компании. Выпускники могут продолжить учёбу в университете по сокращённой программе.</p>
+          </details>
+          <details>
+            <summary>Помогаете ли с трудоустройством?</summary>
+            <p>Компании-партнёры приходят на защиты дипломов и приглашают студентов на стажировки. Карьерный центр помогает с резюме и подготовкой к техническим собеседованиям.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section apply" id="apply" aria-labelledby="apply-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="apply-title">Подать заявку</h2>
+          <p class="section-lead">Оставьте контакты, и куратор направления расскажет о ближайшем дне открытых дверей и тесте.</p>
+        </div>
+        <form class="form" id="apply-form" novalidate>
+          <div class="field">
+            <label for="f-name">Имя и фамилия</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <p class="error" id="e-name" hidden>Укажите имя, чтобы мы знали, как к вам обращаться.</p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            <p class="error" id="e-phone" hidden>Введите номер телефона, хотя бы 9 цифр.</p>
+          </div>
+          <div class="field">
+            <label for="f-grade">После какого класса поступаете</label>
+            <select id="f-grade" name="grade">
+              <option>После 9 класса</option>
+              <option>После 11 класса</option>
+              <option>Пока не знаю</option>
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend>Что интереснее всего</legend>
+            <div class="chips">
+              <label><input type="radio" name="track" value="frontend"> Frontend</label>
+              <label><input type="radio" name="track" value="backend"> Backend</label>
+              <label><input type="radio" name="track" value="mobile"> Mobile</label>
+              <label><input type="radio" name="track" value="qa"> QA и DevOps</label>
+              <label><input type="radio" name="track" value="unknown" checked> Ещё не решил</label>
+            </div>
+          </fieldset>
+          <button class="btn btn-primary" type="submit">Отправить заявку</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Light Academy, направление Software Engineering</p>
+      <p>Приёмная комиссия работает по будням с 9:00 до 17:00</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
