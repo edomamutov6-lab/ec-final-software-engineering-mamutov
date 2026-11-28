@@ -5,7 +5,12 @@
 
 **Автор:** Mamutov Eldiyar
 
-> **Для преподавателя:** всё собрано на одной странице — [demo/index.html](demo/index.html): итоговый сайт, три версии «до/после», пакет проекта, скиллы и как проверить.
+> **Для преподавателя:** всё собрано на одной странице: итоговый сайт, три версии «до/после», пакет проекта, скиллы и как проверить.
+>
+> - Страница защиты: https://edomamutov6-lab.github.io/ec-software-engineering/demo/
+> - Итоговый сайт: https://edomamutov6-lab.github.io/ec-software-engineering/
+> - Наивная версия: https://edomamutov6-lab.github.io/ec-software-engineering/naive/
+> - Версия со скиллом: https://edomamutov6-lab.github.io/ec-software-engineering/naive-skill/
 
 ## Пакет проекта
 - [docs/SRS.md](docs/SRS.md) — требования и разрешённый контент
