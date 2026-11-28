@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Engineering — Light Academy College of Engineering</title>
+  <meta name="description" content="Программная инженерия в Инженерном колледже Light Academy, Бишкек. 3 года, после 9 или 11 класса, без вступительных экзаменов. Frontend, Java, сети, AI-инструменты.">
+  <meta name="theme-color" content="#111114">
+  <meta property="og:title" content="Software Engineering — Light Academy College of Engineering">
+  <meta property="og:description" content="Стань разработчиком: 3 года, после 9 или 11 класса, без экзаменов, ноутбук при поступлении.">
+  <meta property="og:image" content="assets/logo.png">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+
+  <!-- Иконки -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+    <symbol id="i-math" viewBox="0 0 24 24"><path d="M5 5h14M5 12h6M8 9v6M14 10l5 5M19 10l-5 5M5 19h14"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h9l4 2v16"/><path d="M3 21h18M12 12h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+
+  <!-- Шапка -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Light Academy College of Engineering — на главную">
+        <img class="brand__logo" src="assets/logo.png" alt="" width="44" height="44">
+        <span class="brand__text"><b>Light Academy</b><span>College of Engineering</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <a href="#program">Программа</a>
+        <a href="#why">Почему мы</a>
+        <a href="#price">Стоимость</a>
+        <a href="#admission">Поступление</a>
+        <a href="#contacts">Контакты</a>
+        <a class="btn btn--primary nav__cta" href="#apply">Подать заявку</a>
+      </nav>
+      <a class="btn btn--primary header__cta" href="#apply">Подать заявку</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow eyebrow--dark">Software Engineering · Бишкек</p>
+          <h1>Стань <span class="mark">разработчиком</span> за 3 года</h1>
+          <p class="hero__lead">Программная инженерия в Инженерном колледже Light Academy. Пишешь код с первого семестра: сайты, Java, сети и AI-инструменты.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#apply">Подать заявку <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost-dark btn--lg" href="#program">Смотреть программу</a>
+          </div>
+          <ul class="hero__facts">
+            <li><svg class="ic"><use href="#i-check"/></svg>После 9 или 11 класса</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Без вступительных экзаменов</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Ноутбук при поступлении</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="editor">
+            <div class="editor__bar"><i></i><i></i><i></i><span>student.js</span></div>
+<pre class="editor__code"><code><span class="t-k">const</span> student = {
+  college: <span class="t-s">"Light Academy"</span>,
+  major: <span class="t-s">"Software Engineering"</span>,
+  years: <span class="t-n">3</span>,
+};
+
+student.<span class="t-f">learn</span>([
+  <span class="t-s">"Frontend"</span>, <span class="t-s">"Java"</span>,
+  <span class="t-s">"Networks"</span>, <span class="t-s">"AI Tools"</span>,
+]);
+
+<span class="t-c">// ready to build the future</span><span class="caret"></span></code></pre>
+          </div>
+          <div class="hero__badge">
+            <b>3</b>
+            <span>года<br>обучения</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Программа -->
+    <section class="section" id="program">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Программа</p>
+          <h2>Чему ты научишься</h2>
+          <p class="section__lead">От первой веб-страницы до серверной логики. Учимся на английском и русском, с практикой на каждой паре.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card__icon"><svg class="ic"><use href="#i-code"/></svg></div>
+            <h3>Frontend</h3>
+            <p>Вёрстка и интерфейсы на HTML, CSS и JavaScript. Делаешь сайты, которые удобно открывать с телефона.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg class="ic"><use href="#i-server"/></svg></div>
+            <h3>Java и Backend</h3>
+            <p>Программирование на Java: логика, структуры данных, ООП. Основа для серверной разработки.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg class="ic"><use href="#i-network"/></svg></div>
+            <h3>Компьютерные сети</h3>
+            <p>Как устроен интернет: протоколы, адресация, как данные доходят от сервера до браузера.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg class="ic"><use href="#i-terminal"/></svg></div>
+            <h3>Операционные системы</h3>
+            <p>Процессы, память, файловые системы и работа в командной строке.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg class="ic"><use href="#i-spark"/></svg></div>
+            <h3>AI Tools</h3>
+            <p>Работа с AI-агентами и нейросетями как с инструментом разработчика.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon"><svg class="ic"><use href="#i-math"/></svg></div>
+            <h3>Математика и English</h3>
+            <p>Профессиональная математика для программистов и английский язык для IT.</p>
+          </article>
+        </div>
+
+        <p class="note reveal">Это предметы первого семестра. Дальше — углублённые дисциплины по разработке программного обеспечения.</p>
+      </div>
+    </section>
+
+    <!-- Почему мы -->
+    <section class="section section--dark" id="why">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow eyebrow--dark">Почему Light Academy</p>
+          <h2>Учиться здесь — удобно</h2>
+        </div>
+
+        <div class="features">
+          <div class="feature reveal">
+            <svg class="ic"><use href="#i-door"/></svg>
+            <h3>Без экзаменов</h3>
+            <p>Поступление после 9 или 11 класса без вступительных экзаменов.</p>
+          </div>
+          <div class="feature reveal">
+            <svg class="ic"><use href="#i-laptop"/></svg>
+            <h3>Свой ноутбук</h3>
+            <p>Колледж выдаёт ноутбук при поступлении — учишься и кодишь на нём.</p>
+          </div>
+          <div class="feature reveal">
+            <svg class="ic"><use href="#i-globe"/></svg>
+            <h3>English + русский</h3>
+            <p>Обучение на английском и русском — язык IT-индустрии с первого дня.</p>
+          </div>
+          <div class="feature reveal">
+            <svg class="ic"><use href="#i-clock"/></svg>
+            <h3>3 года</h3>
+            <p>Быстрый старт в профессии: три года до выпуска.</p>
+          </div>
+          <div class="feature reveal">
+            <svg class="ic"><use href="#i-users"/></svg>
+            <h3>Кураторы</h3>
+            <p>Еженедельный Advisory hour и College Counseling — тебе помогают с учёбой и планами.</p>
+          </div>
+          <div class="feature reveal">
+            <svg class="ic"><use href="#i-trophy"/></svg>
+            <h3>Хакатоны и стартапы</h3>
+            <p>Студенты участвуют в конкурсах, питчингах и инкубаторах.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Достижения -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Достижения</p>
+          <h2>Наши студенты уже побеждают</h2>
+        </div>
+
+        <div class="wins">
+          <article class="win win--big reveal">
+            <span class="win__tag">KIT Forum 2026</span>
+            <h3>Победа в питчинге и поездка в Кремниевую долину</h3>
+            <p>Студент Кубатов Кайрат с проектом SpeakFlow AI стал победителем питчинг-сессии.</p>
+          </article>
+          <article class="win reveal">
+            <span class="win__tag">EXPO 2026</span>
+            <h3>«Прорыв года»</h3>
+            <p>Команда Enactus EC на выставке «Жаштар Стартаптары» с проектами EcoBrew и EasyGO.</p>
+          </article>
+          <article class="win reveal">
+            <span class="win__tag">nFactorial</span>
+            <h3>Полный грант в инкубатор</h3>
+            <p>Дастанбеков Айтмырза — 8-недельная программа nFactorial Incubator в Алматы.</p>
+          </article>
+          <article class="win reveal">
+            <span class="win__tag">Alatoo Hub Battle 2026</span>
+            <h3>Финалисты</h3>
+            <p>Команда колледжа вышла в финал соревнования.</p>
+          </article>
+          <article class="win reveal">
+            <span class="win__tag">DIG DEV KGZ 2024</span>
+            <h3>Площадка хакатона</h3>
+            <p>Колледж принимал хакатон University of Central Asia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Стоимость -->
+    <section class="section section--soft" id="price">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Стоимость</p>
+          <h2>Сколько стоит обучение</h2>
+          <p class="section__lead">Цена за год без скидок. Её можно снизить — до 100% по результатам тестирования.</p>
+        </div>
+
+        <div class="price">
+          <div class="price__plans">
+            <div class="plan reveal">
+              <p class="plan__label">1 курс</p>
+              <p class="plan__value">$5 000<span>/год</span></p>
+              <ul>
+                <li><svg class="ic"><use href="#i-check"/></svg>Ноутбук колледжа</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>Обучение на EN + RU</li>
+              </ul>
+            </div>
+            <div class="plan reveal">
+              <p class="plan__label">2–3 курс</p>
+              <p class="plan__value">$3 000–4 000<span>/год</span></p>
+              <ul>
+                <li><svg class="ic"><use href="#i-check"/></svg>Углублённые дисциплины</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>Проекты и практика</li>
+              </ul>
+            </div>
+            <p class="plan__extra reveal"><svg class="ic"><use href="#i-plus"/></svg>Питание можно добавить в пакет — $500 в год.</p>
+          </div>
+
+          <div class="discounts reveal">
+            <h3>Скидки</h3>
+            <ul>
+              <li><b>до 100%</b><span>по результатам тестирования и конкурсов</span></li>
+              <li><b>10%</b><span>за раннюю регистрацию</span></li>
+              <li><b>5%</b><span>при оплате за весь год</span></li>
+              <li><b>$500</b><span>для абитуриентов из регионов</span></li>
+              <li><b>$500</b><span>если отказаться от ноутбука колледжа</span></li>
+              <li><b>+</b><span>дополнительные индивидуальные скидки</span></li>
+            </ul>
+            <a class="btn btn--dark" href="#apply">Узнать свою цену</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Поступление -->
+    <section class="section" id="admission">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Поступление</p>
+          <h2>Как поступить — 4 шага</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Оставь заявку</h3>
+            <p>Заполни форму ниже — это займёт минуту.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Мы свяжемся</h3>
+            <p>Приёмная комиссия позвонит, ответит на вопросы и пригласит в колледж.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Тестирование на скидку</h3>
+            <p>По результатам тестирования и конкурсов можно получить скидку до 100%.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Зачисление</h3>
+            <p>Подаёшь документы, получаешь ноутбук и начинаешь учиться.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--soft" id="faq">
+      <div class="container faq">
+        <div class="section__head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Частые вопросы</h2>
+          <p class="section__lead">Не нашёл ответ? Напиши нам в WhatsApp или Instagram.</p>
+        </div>
+
+        <div class="faq__list reveal">
+          <details>
+            <summary>После какого класса можно поступить?<svg class="ic"><use href="#i-plus"/></svg></summary>
+            <p>После 9 или после 11 класса.</p>
+          </details>
+          <details>
+            <summary>Есть ли вступительные экзамены?<svg class="ic"><use href="#i-plus"/></svg></summary>
+            <p>Нет, поступление без вступительных экзаменов. Тестирование проводится только для получения скидки.</p>
+          </details>
+          <details>
+            <summary>Сколько длится обучение?<svg class="ic"><use href="#i-plus"/></svg></summary>
+            <p>3 года.</p>
+          </details>
+          <details>
+            <summary>На каком языке идёт обучение?<svg class="ic"><use href="#i-plus"/></svg></summary>
+            <p>На английском и русском языках.</p>
+          </details>
+          <details>
+            <summary>Сколько стоит обучение?<svg class="ic"><use href="#i-plus"/></svg></summary>
+            <p>1 курс — $5 000 в год, 2–3 курс — $3 000–4 000 в год без скидок. Скидки — до 100% по результатам тестирования и конкурсов, 10% за раннюю регистрацию и другие.</p>
+          </details>
+          <details>
+            <summary>Правда дают ноутбук?<svg class="ic"><use href="#i-plus"/></svg></summary>
+            <p>Да, ноутбук выдаётся при поступлении. Если он не нужен, можно отказаться и получить скидку $500.</p>
+          </details>
+          <details>
+            <summary>Есть ли питание?<svg class="ic"><use href="#i-plus"/></svg></summary>
+            <p>Да, питание можно добавить в пакет за $500 в год.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Заявка -->
+    <section class="section section--dark" id="apply">
+      <div class="container apply">
+        <div class="apply__text reveal">
+          <p class="eyebrow eyebrow--dark">Заявка</p>
+          <h2>Начни путь в IT уже сейчас</h2>
+          <p>Оставь контакты — приёмная комиссия свяжется с тобой, расскажет о скидках и пригласит в колледж.</p>
+          <ul class="apply__list">
+            <li><svg class="ic"><use href="#i-check"/></svg>Бесплатная консультация</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>10% скидка за раннюю регистрацию</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Ответим в WhatsApp или по телефону</li>
+          </ul>
+        </div>
+
+        <div class="form-card reveal">
+          <form class="form" id="form" novalidate>
+            <div class="field">
+              <label for="f-name">Имя и фамилия</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Например, Айбек Асанов" required>
+              <p class="field__err" id="e-name" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Телефон</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+996 700 123 456" required>
+              <p class="field__err" id="e-phone" aria-live="polite"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-grade">Класс</label>
+                <select id="f-grade" name="grade">
+                  <option>9 класс</option>
+                  <option selected>11 класс</option>
+                  <option>Другое</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-major">Направление</label>
+                <select id="f-major" name="major">
+                  <option selected>Программная инженерия</option>
+                  <option>Кибербезопасность</option>
+                  <option>Менеджмент</option>
+                  <option>Маркетинг</option>
+                  <option>Дизайн</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-msg">Вопрос <span class="opt">(необязательно)</span></label>
+              <textarea id="f-msg" name="message" rows="3" placeholder="Что хочешь узнать?"></textarea>
+            </div>
+            <div class="field field--check">
+              <label class="check">
+                <input id="f-agree" name="agree" type="checkbox" required>
+                <span>Согласен(на) на обработку персональных данных</span>
+              </label>
+              <p class="field__err" id="e-agree" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--primary btn--lg btn--block" type="submit">Отправить заявку <svg class="ic"><use href="#i-arrow"/></svg></button>
+          </form>
+
+          <div class="success" id="success" hidden tabindex="-1">
+            <div class="success__icon"><svg class="ic"><use href="#i-check"/></svg></div>
+            <h3>Спасибо, заявка готова!</h3>
+            <p>Отправь её нам удобным способом — приёмная комиссия ответит в ближайшее время.</p>
+            <div class="success__actions">
+              <a class="btn btn--primary btn--block" id="send-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Отправить в WhatsApp</a>
+              <a class="btn btn--ghost btn--block" id="send-mail" href="#"><svg class="ic"><use href="#i-mail"/></svg>Отправить на email</a>
+            </div>
+            <button class="link-btn" id="again" type="button">Заполнить заново</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Контакты</p>
+          <h2>Приходи знакомиться</h2>
+        </div>
+
+        <div class="contacts">
+          <a class="contact reveal" href="https://www.google.com/maps/search/?api=1&query=%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C+%D1%83%D0%BB.+%D0%A1%D1%83%D1%85%D1%8D-%D0%91%D0%B0%D1%82%D0%BE%D1%80%D0%B0%2C+23" target="_blank" rel="noopener">
+            <svg class="ic"><use href="#i-pin"/></svg>
+            <span class="contact__label">Адрес</span>
+            <span class="contact__value">ул. Сухэ-Батора, 23, 6-й мкр, Бишкек</span>
+            <span class="contact__more">Открыть на карте <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="contact reveal" href="tel:+996755990550">
+            <svg class="ic"><use href="#i-phone"/></svg>
+            <span class="contact__label">Телефон</span>
+            <span class="contact__value">+996 755 990 550</span>
+            <span class="contact__more">Позвонить <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="contact reveal" href="mailto:lightacademy.college@gmail.com">
+            <svg class="ic"><use href="#i-mail"/></svg>
+            <span class="contact__label">Email</span>
+            <span class="contact__value">lightacademy.college@gmail.com</span>
+            <span class="contact__more">Написать <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="contact reveal" href="https://www.instagram.com/engineering.college.la/" target="_blank" rel="noopener">
+            <svg class="ic"><use href="#i-insta"/></svg>
+            <span class="contact__label">Instagram</span>
+            <span class="contact__value">@engineering.college.la</span>
+            <span class="contact__more">Подписаться <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="brand brand--footer">
+        <img class="brand__logo" src="assets/logo.png" alt="" width="40" height="40" loading="lazy">
+        <span class="brand__text"><b>Light Academy</b><span>College of Engineering</span></span>
+      </div>
+      <p>© <span id="year">2026</span> Инженерный колледж Light Academy · Software Engineering</p>
+      <a href="#top" class="footer__top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
