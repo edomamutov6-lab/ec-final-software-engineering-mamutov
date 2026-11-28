@@ -1,0 +1,117 @@
+document.documentElement.classList.remove("no-js");
+
+// Контакты для отправки заявки — см. docs/SRS.md
+const WHATSAPP = "996755990550";
+const EMAIL = "lightacademy.college@gmail.com";
+
+/* ===== Шапка: тень при прокрутке ===== */
+const header = document.querySelector(".header");
+const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+/* ===== Бургер-меню ===== */
+const burger = document.getElementById("burger");
+const nav = document.getElementById("nav");
+
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+}
+burger.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+
+/* ===== Появление блоков ===== */
+const reveals = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  reveals.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 70}ms`;
+    io.observe(el);
+  });
+} else {
+  reveals.forEach((el) => el.classList.add("is-visible"));
+}
+
+/* ===== Форма заявки ===== */
+const form = document.getElementById("form");
+const success = document.getElementById("success");
+
+// Маска телефона: +996 XXX XXX XXX
+const phone = form.phone;
+phone.addEventListener("focus", () => { if (!phone.value) phone.value = "+996 "; });
+phone.addEventListener("input", () => {
+  let d = phone.value.replace(/\D/g, "");
+  if (d.startsWith("0")) d = "996" + d.slice(1);
+  if (!d.startsWith("996")) d = "996" + d;
+  d = d.slice(0, 12);
+  const p = d.slice(3);
+  phone.value = "+996" + (p ? " " + [p.slice(0, 3), p.slice(3, 6), p.slice(6, 9)].filter(Boolean).join(" ") : " ");
+});
+phone.addEventListener("blur", () => { if (phone.value.trim() === "+996") phone.value = ""; });
+
+function setError(name, msg) {
+  const field = form[name].closest(".field");
+  field.classList.toggle("is-invalid", Boolean(msg));
+  form[name].setAttribute("aria-invalid", msg ? "true" : "false");
+  document.getElementById("e-" + name).textContent = msg || "";
+}
+
+function validate() {
+  const errors = {};
+  if (form.name.value.trim().length < 2) errors.name = "Напиши имя — минимум 2 буквы.";
+  if (phone.value.replace(/\D/g, "").length !== 12) errors.phone = "Введи номер полностью: +996 и 9 цифр.";
+  if (!form.agree.checked) errors.agree = "Нужно согласие на обработку данных.";
+  ["name", "phone", "agree"].forEach((n) => setError(n, errors[n]));
+  return errors;
+}
+
+["name", "phone"].forEach((n) => form[n].addEventListener("input", () => {
+  if (form[n].closest(".field").classList.contains("is-invalid")) validate();
+}));
+form.agree.addEventListener("change", () => { if (form.agree.checked) setError("agree", ""); });
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const errors = validate();
+  const first = Object.keys(errors)[0];
+  if (first) { form[first].focus(); return; }
+
+  const text = [
+    "Заявка с сайта Software Engineering",
+    `Имя: ${form.name.value.trim()}`,
+    `Телефон: ${phone.value.trim()}`,
+    `Класс: ${form.grade.value}`,
+    `Направление: ${form.major.value}`,
+    form.message.value.trim() ? `Вопрос: ${form.message.value.trim()}` : "",
+  ].filter(Boolean).join("\n");
+
+  document.getElementById("send-wa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  document.getElementById("send-mail").href =
+    `mailto:${EMAIL}?subject=${encodeURIComponent("Заявка: " + form.major.value)}&body=${encodeURIComponent(text)}`;
+
+  form.hidden = true;
+  success.hidden = false;
+  success.focus();
+});
+
+document.getElementById("again").addEventListener("click", () => {
+  form.reset();
+  ["name", "phone", "agree"].forEach((n) => setError(n, ""));
+  success.hidden = true;
+  form.hidden = false;
+  form.name.focus();
+});
+
+/* ===== Год в подвале ===== */
+document.getElementById("year").textContent = new Date().getFullYear();
