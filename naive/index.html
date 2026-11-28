@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Engineering | Light Academy</title>
+  <meta name="description" content="Направление Software Engineering колледжа Light Academy: программа обучения, навыки, проекты и поступление.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Light Academy, на главную">
+        <span class="logo__mark" aria-hidden="true">LA</span>
+        <span class="logo__text">Light Academy <small>Software Engineering</small></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="#about">О направлении</a>
+        <a href="#program">Программа</a>
+        <a href="#skills">Навыки</a>
+        <a href="#career">Карьера</a>
+        <a href="#faq">FAQ</a>
+        <a href="#apply" class="btn btn--small">Поступить</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Колледж Light Academy</p>
+          <h1>Software Engineering: <span class="accent">от первой строки кода</span> до работы в IT</h1>
+          <p class="lead">Практико-ориентированное обучение разработке программного обеспечения. Изучайте программирование, веб и мобильную разработку, базы данных и командную работу над реальными проектами.</p>
+          <div class="hero__actions">
+            <a href="#apply" class="btn">Подать заявку</a>
+            <a href="#program" class="btn btn--ghost">Смотреть программу</a>
+          </div>
+        </div>
+        <div class="hero__code" aria-hidden="true">
+          <div class="code-window">
+            <div class="code-window__bar"><i></i><i></i><i></i><span>student.js</span></div>
+<pre><code><span class="k">const</span> student = {
+  college: <span class="s">"Light Academy"</span>,
+  major: <span class="s">"Software Engineering"</span>,
+  skills: [],
+};
+
+<span class="k">function</span> <span class="f">learn</span>(skill) {
+  student.skills.<span class="f">push</span>(skill);
+  <span class="k">return</span> <span class="s">`+1 навык: ${skill}`</span>;
+}
+
+<span class="f">learn</span>(<span class="s">"JavaScript"</span>);
+<span class="f">learn</span>(<span class="s">"Python"</span>);
+<span class="f">learn</span>(<span class="s">"Git"</span>);<span class="cursor">|</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title">О направлении</h2>
+        <p class="section__lead">Software Engineering — это не только написание кода. Это умение понять задачу, спроектировать решение, реализовать его, протестировать и поддерживать. Именно этому мы учим.</p>
+        <div class="cards cards--4">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">&lt;/&gt;</div>
+            <h3>Практика с первого семестра</h3>
+            <p>Большая часть занятий — работа за компьютером: задачи, лабораторные и мини-проекты.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">⚙</div>
+            <h3>Современный стек</h3>
+            <p>Актуальные языки, фреймворки и инструменты, которые используют в индустрии.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">👥</div>
+            <h3>Командные проекты</h3>
+            <p>Работа в команде по гибким методологиям: планирование, ревью кода, демо.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🎓</div>
+            <h3>Портфолио к выпуску</h3>
+            <p>Каждый студент собирает портфолио проектов на GitHub для старта карьеры.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program -->
+    <section class="section section--alt" id="program">
+      <div class="container">
+        <h2 class="section__title">Программа обучения</h2>
+        <p class="section__lead">Обучение построено от основ к специализации. Выберите курс, чтобы увидеть ключевые дисциплины.</p>
+        <div class="tabs" role="tablist" aria-label="Курсы обучения">
+          <button class="tab is-active" role="tab" aria-selected="true" aria-controls="year-1" id="tab-1">1 курс</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="year-2" id="tab-2" tabindex="-1">2 курс</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="year-3" id="tab-3" tabindex="-1">3 курс</button>
+        </div>
+
+        <div class="tab-panel is-active" role="tabpanel" id="year-1" aria-labelledby="tab-1">
+          <h3>Фундамент</h3>
+          <ul class="modules">
+            <li><strong>Основы алгоритмизации</strong><span>Логика, блок-схемы, базовые алгоритмы</span></li>
+            <li><strong>Программирование на Python</strong><span>Синтаксис, функции, структуры данных</span></li>
+            <li><strong>Компьютерные системы</strong><span>Устройство ПК, ОС, командная строка</span></li>
+            <li><strong>Веб-основы</strong><span>HTML, CSS, принципы адаптивной вёрстки</span></li>
+            <li><strong>Git и GitHub</strong><span>Контроль версий, работа с репозиториями</span></li>
+            <li><strong>Английский для IT</strong><span>Техническая лексика и документация</span></li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="year-2" aria-labelledby="tab-2" hidden>
+          <h3>Разработка</h3>
+          <ul class="modules">
+            <li><strong>JavaScript и TypeScript</strong><span>Современный JS, DOM, асинхронность</span></li>
+            <li><strong>ООП и паттерны</strong><span>Классы, принципы SOLID, шаблоны проектирования</span></li>
+            <li><strong>Базы данных</strong><span>SQL, проектирование схем, PostgreSQL</span></li>
+            <li><strong>Frontend-фреймворки</strong><span>Компонентный подход, React</span></li>
+            <li><strong>Backend-разработка</strong><span>REST API, Node.js, авторизация</span></li>
+            <li><strong>Структуры данных и алгоритмы</strong><span>Сложность, сортировки, деревья, графы</span></li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="year-3" aria-labelledby="tab-3" hidden>
+          <h3>Специализация и практика</h3>
+          <ul class="modules">
+            <li><strong>Мобильная разработка</strong><span>Кроссплатформенные приложения</span></li>
+            <li><strong>Тестирование ПО</strong><span>Unit- и интеграционные тесты, QA</span></li>
+            <li><strong>DevOps-основы</strong><span>Docker, CI/CD, деплой приложений</span></li>
+            <li><strong>Архитектура ПО</strong><span>Монолит и микросервисы, проектирование систем</span></li>
+            <li><strong>Производственная практика</strong><span>Работа над задачами в реальной среде</span></li>
+            <li><strong>Дипломный проект</strong><span>Полноценный продукт и его защита</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section__title">Технологии и навыки</h2>
+        <p class="section__lead">Инструменты, с которыми студенты работают в течение обучения.</p>
+        <ul class="tags">
+          <li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML &amp; CSS</li>
+          <li>React</li><li>Node.js</li><li>SQL</li><li>PostgreSQL</li>
+          <li>Git</li><li>Docker</li><li>Linux</li><li>REST API</li>
+          <li>Тестирование</li><li>Agile / Scrum</li><li>UI/UX основы</li><li>Алгоритмы</li>
+        </ul>
+
+        <div class="steps">
+          <div class="step"><span class="step__num">01</span><h3>Изучаешь</h3><p>Теория в коротких блоках и сразу примеры кода.</p></div>
+          <div class="step"><span class="step__num">02</span><h3>Практикуешь</h3><p>Задачи, лабораторные работы и code review от преподавателей.</p></div>
+          <div class="step"><span class="step__num">03</span><h3>Создаёшь</h3><p>Собственные и командные проекты от идеи до релиза.</p></div>
+          <div class="step"><span class="step__num">04</span><h3>Работаешь</h3><p>Практика, портфолио и подготовка к собеседованиям.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career -->
+    <section class="section section--alt" id="career">
+      <div class="container">
+        <h2 class="section__title">Кем можно стать</h2>
+        <p class="section__lead">Выпускники направления готовы к старту на позициях начального уровня в IT.</p>
+        <div class="cards cards--3">
+          <article class="card card--role"><h3>Frontend-разработчик</h3><p>Создаёт интерфейсы сайтов и веб-приложений.</p></article>
+          <article class="card card--role"><h3>Backend-разработчик</h3><p>Разрабатывает серверную логику, API и работу с данными.</p></article>
+          <article class="card card--role"><h3>Fullstack-разработчик</h3><p>Ведёт проект целиком — от интерфейса до сервера.</p></article>
+          <article class="card card--role"><h3>Мобильный разработчик</h3><p>Делает приложения для смартфонов и планшетов.</p></article>
+          <article class="card card--role"><h3>QA-инженер</h3><p>Обеспечивает качество продукта и автоматизирует тесты.</p></article>
+          <article class="card card--role"><h3>Junior DevOps</h3><p>Настраивает сборку, развёртывание и инфраструктуру.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <h2 class="section__title">Частые вопросы</h2>
+        <details class="faq">
+          <summary>Нужен ли опыт программирования для поступления?</summary>
+          <p>Нет. Программа начинается с основ, поэтому подходит и тем, кто никогда не писал код. Важны интерес к технологиям и готовность учиться.</p>
+        </details>
+        <details class="faq">
+          <summary>Нужен ли свой ноутбук?</summary>
+          <p>Занятия проходят в оборудованных компьютерных классах. Собственный ноутбук удобен для домашних заданий и проектов, но не обязателен для начала обучения.</p>
+        </details>
+        <details class="faq">
+          <summary>Будет ли практика?</summary>
+          <p>Да. Практика — основа программы: лабораторные и проекты в течение всего обучения, а на старших курсах — производственная практика и дипломный проект.</p>
+        </details>
+        <details class="faq">
+          <summary>Как узнать сроки приёма и необходимые документы?</summary>
+          <p>Оставьте заявку через форму ниже — приёмная комиссия свяжется с вами и расскажет об актуальных сроках, условиях и перечне документов.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Apply -->
+    <section class="section section--cta" id="apply">
+      <div class="container apply">
+        <div class="apply__text">
+          <h2>Готов начать путь в Software Engineering?</h2>
+          <p>Оставьте заявку, и приёмная комиссия Light Academy ответит на ваши вопросы о поступлении.</p>
+        </div>
+        <form class="form" id="apply-form" novalidate>
+          <label>Имя
+            <input type="text" name="name" required autocomplete="name" placeholder="Ваше имя">
+          </label>
+          <label>Телефон или e-mail
+            <input type="text" name="contact" required placeholder="Как с вами связаться">
+          </label>
+          <label>Вопрос (необязательно)
+            <textarea name="message" rows="3" placeholder="Что хотите узнать?"></textarea>
+          </label>
+          <button type="submit" class="btn btn--full">Отправить заявку</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Light Academy · Направление Software Engineering</p>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
