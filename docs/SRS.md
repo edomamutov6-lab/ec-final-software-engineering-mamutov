@@ -1,7 +1,7 @@
 # SRS — сайт направления Software Engineering
 **Light Academy College of Engineering (E|C), Бишкек**
 
-Автор: Mamutov Eldiyar · Курс Web & Internet Technologies · Версия 1.0
+Команда: Mamutov Eldiyar, Darbanov Bekbo · Курс Web & Internet Technologies · Версия 1.0
 
 ## 1. Цель сайта
 Одностраничный сайт направления «Программная инженерия» (Software Engineering). Он должен:
