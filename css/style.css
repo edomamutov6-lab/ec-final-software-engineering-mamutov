@@ -367,6 +367,54 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer__top { color: var(--c-on-dark); text-decoration: none; font-weight: 700; }
 .footer__top:hover { color: var(--c-yellow); }
 
+/* ===== Дорожная карта ===== */
+.roadmap__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-5);
+  margin-bottom: var(--s-4);
+}
+.roadmap__tabs {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border-radius: var(--r-pill);
+  background: var(--c-line);
+}
+.roadmap__tab {
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  color: var(--c-ink);
+  background: transparent;
+  font: 700 var(--fs-small)/1 var(--f-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.roadmap__tab:not([aria-selected="true"]):hover { background: var(--c-surface); }
+.roadmap__tab[aria-selected="true"] { background: var(--c-yellow); }
+.roadmap__tab:focus-visible, .roadmap__panel:focus-visible { outline-color: var(--c-ink); }
+.roadmap__panel {
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+}
+.roadmap__panel + .roadmap__panel { margin-top: var(--s-4); }
+.roadmap__panel[role="tabpanel"] { margin-top: 0; }
+.roadmap__panel h4 { margin: 0 0 var(--s-2); font: 600 var(--fs-h3)/1.35 var(--f-head); }
+.roadmap__panel > p { max-width: 63ch; color: var(--c-ink-2); }
+.roadmap__panel .cards { margin-top: var(--s-5); }
+.roadmap__panel .card h5 { margin: 0 0 var(--s-2); font: 600 var(--fs-h3)/1.15 var(--f-head); }
+.roadmap__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s-2); font-weight: 700; text-underline-offset: 0.2em; }
+@media (min-width: 768px) {
+  .roadmap__panel { padding: var(--s-6); }
+}
+
 /* ===== Анимации ===== */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
