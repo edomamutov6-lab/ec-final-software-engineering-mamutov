@@ -43,6 +43,46 @@ if ("IntersectionObserver" in window) {
   reveals.forEach((el) => el.classList.add("is-visible"));
 }
 
+/* ===== Дорожная карта ===== */
+const roadmapTabs = document.querySelector(".roadmap__tabs");
+const yearTabs = Array.from(roadmapTabs.querySelectorAll('[role="tab"]'));
+const yearPanels = yearTabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+
+function selectYear(selectedIndex) {
+  yearTabs.forEach((tab, index) => {
+    const selected = index === selectedIndex;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    yearPanels[index].hidden = !selected;
+  });
+}
+
+yearTabs.forEach((tab, index) => {
+  const panel = yearPanels[index];
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", tab.id);
+  panel.tabIndex = 0;
+  tab.addEventListener("click", () => selectYear(index));
+
+  tab.addEventListener("keydown", (event) => {
+    const nextByKey = {
+      ArrowLeft: (index + yearTabs.length - 1) % yearTabs.length,
+      ArrowRight: (index + 1) % yearTabs.length,
+      Home: 0,
+      End: yearTabs.length - 1,
+    };
+    const nextIndex = nextByKey[event.key];
+    if (typeof nextIndex !== "number") return;
+
+    event.preventDefault();
+    selectYear(nextIndex);
+    yearTabs[nextIndex].focus();
+  });
+});
+
+selectYear(0);
+roadmapTabs.hidden = false;
+
 /* ===== Форма заявки ===== */
 const form = document.getElementById("form");
 const success = document.getElementById("success");
