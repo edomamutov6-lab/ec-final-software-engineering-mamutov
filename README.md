@@ -6,6 +6,7 @@
 **Команда:** Mamutov Eldiyar, Darbanov Bekbo (SE-1-25)
 
 > **Для преподавателя:** всё собрано на одной странице: итоговый сайт, три версии «до/после», пакет проекта, скиллы и как проверить.
+> Как делали проект (этапы, промпты, проверки, коммиты): [docs/PROCESS.md](docs/PROCESS.md).
 >
 > - Страница защиты: https://edomamutov6-lab.github.io/ec-software-engineering/demo/
 > - Итоговый сайт: https://edomamutov6-lab.github.io/ec-software-engineering/
