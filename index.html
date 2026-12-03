@@ -67,44 +67,26 @@
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__text">
-          <p class="eyebrow eyebrow--dark">Software Engineering · Бишкек</p>
-          <h1>Стань <span class="mark">разработчиком</span> за 3 года</h1>
-          <p class="hero__lead">Программная инженерия в Инженерном колледже Light Academy. Пишешь код с первого семестра: сайты, Java, сети и AI-инструменты.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="#apply">Подать заявку <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--ghost-dark btn--lg" href="#program">Смотреть программу</a>
-          </div>
-          <ul class="hero__facts">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>После 9 или 11 класса</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Без вступительных экзаменов</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Ноутбук при поступлении</li>
-          </ul>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__stage">
+        <div class="hero__intro">
+          <h1 id="hero-title">Программная инженерия</h1>
+          <p>Light Academy<br>Инженерный колледж · Бишкек</p>
         </div>
-
-        <div class="hero__visual" aria-hidden="true">
-          <div class="editor">
-            <div class="editor__bar"><i></i><i></i><i></i><span>student.js</span></div>
-<pre class="editor__code"><code><span class="t-k">const</span> student = {
-  college: <span class="t-s">"Light Academy"</span>,
-  major: <span class="t-s">"Software Engineering"</span>,
-  years: <span class="t-n">3</span>,
-};
-
-student.<span class="t-f">learn</span>([
-  <span class="t-s">"Frontend"</span>, <span class="t-s">"Java"</span>,
-  <span class="t-s">"Networks"</span>, <span class="t-s">"AI Tools"</span>,
-]);
-
-<span class="t-c">// ready to build the future</span><span class="caret"></span></code></pre>
-          </div>
-          <div class="hero__badge">
-            <b>3</b>
-            <span>года<br>обучения</span>
-          </div>
+        <div class="hero__word" aria-hidden="true">СОФТ</div>
+        <div class="hero__portrait" aria-hidden="true">
+          <img src="assets/hero-student.webp" alt="" fetchpriority="high">
         </div>
+        <div class="hero__actions">
+          <a class="hero__apply" href="#apply">Подать заявку</a>
+          <a class="hero__program" href="#program">Смотреть программу <span aria-hidden="true">▸</span></a>
+        </div>
+        <ul class="hero__facts">
+          <li>3 года обучения</li>
+          <li>После 9 или 11 класса</li>
+          <li>Без вступительных экзаменов</li>
+          <li>Ноутбук при поступлении</li>
+        </ul>
       </div>
     </section>
 
