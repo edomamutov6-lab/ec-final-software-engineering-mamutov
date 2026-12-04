@@ -71,12 +71,12 @@ function animateStudentWalk() {
   const hip = { x: 291, y: 661 };
   const backFoot = { x: 103, y: 1110 };
   const frontFoot = { x: 547, y: 1101 };
-  const distance = 640;
-  const duration = 3400;
+  const distance = 350;
+  const duration = 3700;
   const strides = [
-    { start: .02, end: .31, foot: backFoot, from: backFoot.x - distance, to: -54, lift: 42 },
-    { start: .31, end: .68, foot: frontFoot, from: frontFoot.x - distance, to: frontFoot.x, lift: 58 },
-    { start: .68, end: .94, foot: backFoot, from: -54, to: backFoot.x, lift: 24 },
+    { start: .02, end: .33, foot: backFoot, from: backFoot.x - distance, to: 26, lift: 25 },
+    { start: .33, end: .70, foot: frontFoot, from: frontFoot.x - distance, to: frontFoot.x, lift: 32 },
+    { start: .70, end: .95, foot: backFoot, from: 26, to: backFoot.x, lift: 12 },
   ];
   const startTime = performance.now() + 140;
 
@@ -110,9 +110,9 @@ function animateStudentWalk() {
 
     strides.forEach((stride, index) => {
       const phase = Math.min(1, Math.max(0, (progress - stride.start) / (stride.end - stride.start)));
-      const blend = phase * phase * (3 - 2 * phase);
+      const blend = phase ** 3 * (10 + phase * (-15 + 6 * phase));
       const x = stride.from + (stride.to - stride.from) * blend;
-      const arc = Math.sin(Math.PI * phase);
+      const arc = Math.sin(Math.PI * phase) ** 2;
       const lift = stride.lift * arc;
 
       if (stride.foot === backFoot) {
@@ -124,14 +124,15 @@ function animateStudentWalk() {
         frontX = x;
         frontLift = lift;
       }
-      armSwing += arc * (index === 1 ? 13 : -9) * (1 - .65 * progress);
-      bodyY -= arc * (10 - index * 3);
+      armSwing += arc * (index === 1 ? 8 : -6) * (1 - .65 * progress);
+      bodyY -= arc * (6 - index * 2);
     });
 
-    // Горизонтальная скорость непрерывно падает до нуля перед остановкой.
-    const bodyX = -distance * (1 - progress) ** 1.65;
+    // Плавный старт и остановка с нулевой горизонтальной скоростью.
+    const bodyX = -distance * (1 - progress ** 1.2) ** 1.65;
     student.style.translate = `${bodyX / 661 * 100}% ${bodyY / 1120 * 100}%`;
-    student.style.opacity = Math.min(progress * 8, 1);
+    const fade = Math.min(progress / .16, 1);
+    student.style.opacity = fade * fade * (3 - 2 * fade);
     arm.style.rotate = `${armSwing}deg`;
     scene.style.setProperty("--student-shadow-x", `${bodyX / 9}%`);
     placeLeg(backLeg, backFoot, backX, backLift, bodyX, bodyY);
