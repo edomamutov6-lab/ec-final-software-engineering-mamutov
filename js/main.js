@@ -39,9 +39,14 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
     window.clearTimeout(limit);
     document.removeEventListener("pointerdown", finishIntro);
     document.removeEventListener("keydown", finishIntro);
-    document.documentElement.classList.add("hero-entered");
     loader.classList.add("is-leaving");
-    window.setTimeout(() => { loader.hidden = true; }, 650);
+    const hide = () => { loader.hidden = true; };
+    const fallback = window.setTimeout(hide, 2100);
+    loader.addEventListener("animationend", (event) => {
+      if (event.target !== loader) return;
+      window.clearTimeout(fallback);
+      hide();
+    });
   }
 
   document.addEventListener("pointerdown", finishIntro, { once: true, passive: true });
