@@ -27,7 +27,7 @@ window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if 
 /* ===== Заставка первого экрана ===== */
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const loader = document.querySelector(".intro-loader");
-const heroArt = document.querySelector(".hero__art");
+const heroLayers = Array.from(document.querySelectorAll(".hero__scene img"));
 
 if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
   loader.hidden = false;
@@ -39,6 +39,7 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
     window.clearTimeout(limit);
     document.removeEventListener("pointerdown", finishIntro);
     document.removeEventListener("keydown", finishIntro);
+    document.documentElement.classList.add("hero-entered");
     loader.classList.add("is-leaving");
     const hide = () => { loader.hidden = true; };
     const fallback = window.setTimeout(hide, 2100);
@@ -51,7 +52,7 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
 
   document.addEventListener("pointerdown", finishIntro, { once: true, passive: true });
   document.addEventListener("keydown", finishIntro, { once: true });
-  heroArt.decode().catch(() => {}).then(() => {
+  Promise.allSettled(heroLayers.map((layer) => layer.decode())).then(() => {
     if (!loader.classList.contains("is-leaving")) {
       window.clearTimeout(limit);
       window.setTimeout(finishIntro, Math.max(0, 480 - (performance.now() - started)));
