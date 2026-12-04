@@ -44,21 +44,21 @@
   </svg>
 
   <!-- Шапка -->
-  <header class="header" id="top">
+  <header class="header header--hero" id="top">
     <div class="container header__inner">
       <a class="brand" href="#top" aria-label="Light Academy College of Engineering — на главную">
         <img class="brand__logo" src="assets/logo.png" alt="" width="44" height="44">
         <span class="brand__text"><b>Light Academy</b><span>College of Engineering</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Основное меню">
-        <a href="#program">Программа</a>
+        <a class="nav__program" href="#program">Программа</a>
         <a href="#why">Почему мы</a>
         <a href="#price">Стоимость</a>
         <a href="#admission">Поступление</a>
         <a href="#contacts">Контакты</a>
         <a class="btn btn--primary nav__cta" href="#apply">Подать заявку</a>
       </nav>
-      <a class="btn btn--primary header__cta" href="#apply">Подать заявку</a>
+      <a class="btn btn--primary header__cta" href="#apply">Подать заявку <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
@@ -73,13 +73,10 @@
           <h1 id="hero-title">Программная инженерия</h1>
           <p>Light Academy<br>Инженерный колледж · Бишкек</p>
         </div>
-        <div class="hero__word" aria-hidden="true">СОФТ</div>
-        <div class="hero__portrait" aria-hidden="true">
-          <img src="assets/hero-student.webp" alt="" fetchpriority="high">
-        </div>
+        <img class="hero__art" src="assets/hero-campus.webp" alt="" fetchpriority="high">
         <div class="hero__actions">
-          <a class="hero__apply" href="#apply">Подать заявку</a>
-          <a class="hero__program" href="#program">Смотреть программу <span aria-hidden="true">▸</span></a>
+          <a class="hero__apply" href="#apply">Подать заявку <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="hero__program" href="#program"><span>Смотреть программу</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <ul class="hero__facts">
           <li>3 года обучения</li>
