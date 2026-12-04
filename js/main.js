@@ -32,7 +32,7 @@ const heroLayers = Array.from(document.querySelectorAll(".hero__art, .hero__stud
 if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
   loader.hidden = false;
   const started = performance.now();
-  const limit = window.setTimeout(finishIntro, 2750);
+  const limit = window.setTimeout(finishIntro, 2430);
 
   function finishIntro() {
     if (loader.classList.contains("is-leaving")) return;
@@ -44,7 +44,7 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
     animateStudentWalk();
     loader.classList.add("is-leaving");
     const hide = () => { loader.hidden = true; };
-    const fallback = window.setTimeout(hide, 1650);
+    const fallback = window.setTimeout(hide, 2250);
     loader.addEventListener("animationend", (event) => {
       if (event.target !== loader) return;
       window.clearTimeout(fallback);
@@ -57,7 +57,7 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
   Promise.allSettled(heroLayers.map((layer) => layer.decode())).then(() => {
     if (!loader.classList.contains("is-leaving")) {
       window.clearTimeout(limit);
-      window.setTimeout(finishIntro, Math.max(0, 2480 - (performance.now() - started)));
+      window.setTimeout(finishIntro, Math.max(0, 2120 - (performance.now() - started)));
     }
   });
 }
@@ -88,11 +88,17 @@ function flyLogoIntoHeader() {
   const x = destination.left - origin.left;
   const y = destination.top - origin.top;
   const scale = destination.width / origin.width;
-  const flight = logo.animate([
-    { transform: "translate(0, 0) scale(1)", opacity: initialOpacity },
-    { transform: `translate(${x * .66}px, ${y * .79}px) scale(${.34 + scale * .66})`, opacity: 1, offset: .73 },
-    { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 1 },
-  ], { duration: 1390, easing: "cubic-bezier(.42, 0, .22, 1)", fill: "both" });
+  const path = Array.from({ length: 25 }, (_, index) => {
+    const t = index / 24;
+    const progress = t * t * (3 - 2 * t);
+    const arc = Math.sin(Math.PI * progress);
+    const shrink = 1 + (scale - 1) * progress;
+    return {
+      transform: `translate(${x * progress}px, ${y * progress - 24 * arc}px) scale(${shrink})`,
+      opacity: Math.min(1, Number(initialOpacity) + progress * 4),
+    };
+  });
+  const flight = logo.animate(path, { duration: 1730, fill: "both" });
 
   function land() {
     if (!logo.isConnected) return;
