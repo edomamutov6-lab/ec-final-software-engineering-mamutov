@@ -83,11 +83,18 @@ if (introEnabled && !reducedMotion.matches && !location.hash && window.scrollY =
 function flyLogoIntoHeader() {
   const source = loader.querySelector(".intro-loader__seal img");
   const target = document.querySelector(".header--hero .brand__logo");
-  if (reducedMotion.matches || typeof source.animate !== "function") return;
+  const showHeader = () => document.documentElement.classList.add("hero-logo-landed");
+  if (reducedMotion.matches || typeof source.animate !== "function") {
+    showHeader();
+    return;
+  }
 
   const origin = source.getBoundingClientRect();
   const destination = target.getBoundingClientRect();
-  if (!origin.width || !destination.width) return;
+  if (!origin.width || !destination.width) {
+    showHeader();
+    return;
+  }
 
   const logo = source.cloneNode();
   logo.className = "intro-logo-flight";
@@ -124,6 +131,7 @@ function flyLogoIntoHeader() {
     reducedMotion.removeEventListener("change", land);
     source.classList.remove("is-in-flight");
     target.classList.remove("is-in-flight");
+    showHeader();
     logo.remove();
     flight.cancel();
   }
