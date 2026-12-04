@@ -27,7 +27,7 @@ window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if 
 /* ===== Заставка первого экрана ===== */
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const loader = document.querySelector(".intro-loader");
-const heroLayers = Array.from(document.querySelectorAll(".hero__scene img"));
+const heroLayers = Array.from(document.querySelectorAll(".hero__art, .hero__student-body"));
 
 if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
   loader.hidden = false;
