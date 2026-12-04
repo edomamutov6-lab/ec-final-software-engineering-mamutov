@@ -10,6 +10,24 @@
   <meta property="og:description" content="Стань разработчиком: 3 года, после 9 или 11 класса, без экзаменов, ноутбук при поступлении.">
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" href="assets/logo.png">
+  <link rel="preload" as="image" href="assets/hero-campus.webp" fetchpriority="high">
+  <style>
+    .intro-pending .intro-loader[hidden] {
+      position: fixed;
+      z-index: 80;
+      inset: 0;
+      display: grid !important;
+      place-items: center;
+      background: #f3eee3;
+      pointer-events: none;
+    }
+  </style>
+  <script>
+    if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro-pending");
+      setTimeout(() => document.documentElement.classList.remove("intro-pending"), 8000);
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
@@ -87,8 +105,8 @@
         <div class="hero__scene" aria-hidden="true">
           <img class="hero__art" src="assets/hero-campus.webp" alt="" fetchpriority="high">
           <div class="hero__sky">
-            <span class="hero__cloud hero__cloud--near"></span>
-            <span class="hero__cloud hero__cloud--far"></span>
+            <img class="hero__cloud hero__cloud--near" src="assets/hero-cloud.webp" alt="">
+            <img class="hero__cloud hero__cloud--far" src="assets/hero-cloud.webp" alt="">
             <div class="hero__flight">
               <img class="hero__aircraft" src="assets/hero-flight.webp" alt="">
               <img class="hero__banner" src="assets/hero-flight.webp" alt="">

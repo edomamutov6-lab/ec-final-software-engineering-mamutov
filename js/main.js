@@ -27,24 +27,36 @@ window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if 
 /* ===== Заставка первого экрана ===== */
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const loader = document.querySelector(".intro-loader");
-const heroLayers = Array.from(document.querySelectorAll(".hero__art, .hero__student-body"));
+const introEnabled = document.documentElement.classList.contains("intro-pending");
+const heroLayers = Array.from(document.querySelectorAll(
+  ".intro-loader__seal img, .hero__art, .hero__student-body, .hero__cloud--near, .hero__aircraft"
+));
 
-if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
+if (introEnabled && !reducedMotion.matches && !location.hash && window.scrollY === 0) {
   loader.hidden = false;
   const started = performance.now();
-  const limit = window.setTimeout(finishIntro, 2430);
+  const limit = window.setTimeout(finishIntro, 5600);
+  let ready = false;
+  let startTransition;
 
   function finishIntro() {
     if (loader.classList.contains("is-leaving")) return;
     window.clearTimeout(limit);
-    document.removeEventListener("pointerdown", finishIntro);
-    document.removeEventListener("keydown", finishIntro);
-    flyLogoIntoHeader();
-    document.documentElement.classList.add("hero-entered");
-    animateStudentWalk();
+    window.clearTimeout(startTransition);
+    document.removeEventListener("pointerdown", skipHold);
+    document.removeEventListener("keydown", skipHold);
+    if (ready && !location.hash && window.scrollY < 8 && !reducedMotion.matches) {
+      flyLogoIntoHeader();
+      document.documentElement.classList.add("hero-entered");
+      animateStudentWalk();
+    }
     loader.classList.add("is-leaving");
-    const hide = () => { loader.hidden = true; };
-    const fallback = window.setTimeout(hide, 2250);
+
+    function hide() {
+      loader.hidden = true;
+      document.documentElement.classList.remove("intro-pending");
+    }
+    const fallback = window.setTimeout(hide, 2400);
     loader.addEventListener("animationend", (event) => {
       if (event.target !== loader) return;
       window.clearTimeout(fallback);
@@ -52,14 +64,20 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
     });
   }
 
-  document.addEventListener("pointerdown", finishIntro, { once: true, passive: true });
-  document.addEventListener("keydown", finishIntro, { once: true });
+  function skipHold() {
+    if (ready) finishIntro();
+  }
+
+  document.addEventListener("pointerdown", skipHold, { passive: true });
+  document.addEventListener("keydown", skipHold);
   Promise.allSettled(heroLayers.map((layer) => layer.decode())).then(() => {
+    ready = true;
     if (!loader.classList.contains("is-leaving")) {
-      window.clearTimeout(limit);
-      window.setTimeout(finishIntro, Math.max(0, 2120 - (performance.now() - started)));
+      startTransition = window.setTimeout(finishIntro, Math.max(0, 1950 - (performance.now() - started)));
     }
   });
+} else {
+  document.documentElement.classList.remove("intro-pending");
 }
 
 function flyLogoIntoHeader() {
@@ -126,7 +144,7 @@ function animateStudentWalk() {
   const backFoot = { x: 103, y: 1110 };
   const frontFoot = { x: 547, y: 1101 };
   const distance = 350;
-  const timing = { duration: 3900, delay: 140, fill: "both" };
+  const timing = { duration: 3900, delay: 820, fill: "both" };
   const strides = [
     { start: .02, end: .33, foot: backFoot, from: backFoot.x - distance, to: 26, lift: 25 },
     { start: .33, end: .70, foot: frontFoot, from: frontFoot.x - distance, to: frontFoot.x, lift: 32 },
@@ -182,10 +200,8 @@ function animateStudentWalk() {
 
     // Плавный старт и остановка с нулевой горизонтальной скоростью.
     const bodyX = -distance * (1 - progress ** 1.2) ** 1.65;
-    const fade = Math.min(progress / .16, 1);
     tracks.student.push({
       transform: `translate(${bodyX / 661 * 100 - 50}%, ${bodyY / 1120 * 100}%)`,
-      opacity: fade * fade * (3 - 2 * fade),
     });
     tracks.arm.push({ transform: `rotate(${armSwing}deg)` });
     tracks.backLeg.push({ transform: legTransform(backFoot, backX, backLift, bodyX, bodyY) });

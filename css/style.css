@@ -211,8 +211,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .hero__cloud {
   position: absolute;
-  aspect-ratio: 3 / 1;
-  background: url("../assets/hero-cloud.webp") center / contain no-repeat;
+  height: auto;
 }
 .hero__cloud--near {
   top: 1%;
@@ -728,31 +727,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: #19232c;
   background: #e7e3db;
 }
-.intro-loader::before,
-.intro-loader::after {
+/* Полностью непрозрачный фон заставки не зависит от загрузки изображений. */
+.intro-loader::before {
   content: "";
   position: absolute;
-  pointer-events: none;
-}
-.intro-loader::before {
-  z-index: -2;
-  inset: -4%;
-  background: linear-gradient(155deg, #e2ecf17d, #f2eee471 58%, #d9cebb75),
-    url("../assets/hero-campus.webp") center / cover;
-  filter: blur(12px);
-}
-@media (min-width: 1024px) {
-  .intro-loader::before {
-    inset: 0;
-    background-position: center top;
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-  }
-}
-.intro-loader::after {
   z-index: -1;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 44%, #fffbf2 0%, #fdf8edde 25%, #f5eed947 57%, #a7b2bc35 100%);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 43%, #fffcf2 0%, #f8f2e5 28%, #f5eed900 66%),
+    radial-gradient(ellipse at 10% 3%, #d3e1e9, #d3e1e900 64%),
+    radial-gradient(ellipse at 92% 90%, #d6c5a4, #d6c5a400 66%);
 }
 .intro-loader__brand {
   display: grid;
@@ -783,7 +768,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border-top-color: #bc902f;
   border-right-color: #e1c078;
   border-radius: 50%;
-  animation: loader-orbit 2.12s cubic-bezier(.35, .05, .25, 1) both;
+  animation: loader-orbit 1.95s cubic-bezier(.35, .05, .25, 1) both;
 }
 .intro-loader__seal img {
   width: 69%;
@@ -817,9 +802,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   inset: 0;
   background: linear-gradient(90deg, #aa7523, #dfb24d 75%, #ffe39c);
   transform-origin: left;
-  animation: loader-line 2.12s cubic-bezier(.24, .44, .29, 1) both;
+  animation: loader-line 1.95s cubic-bezier(.24, .44, .29, 1) both;
 }
-.intro-loader.is-leaving { animation: loader-clear 2.04s ease-in-out both; }
+.intro-loader.is-leaving { animation: loader-clear 2.2s ease-in-out both; }
 .intro-loader.is-leaving .intro-loader__brand { animation: loader-brand-out 1.12s ease-in-out both; }
 @keyframes loader-brand {
   from { opacity: 0; transform: translateY(13px) scale(.98); }
@@ -858,11 +843,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-entered:not(.hero-settled) .hero__student {
-    opacity: 0;
-    will-change: transform, opacity;
+    will-change: transform;
   }
   .hero-entered .hero__scene::after {
-    animation: walk-shadow 3.9s .14s ease-out both;
+    animation: walk-shadow 3.9s .82s ease-out both;
   }
   .hero-entered:not(.hero-settled) .hero__student-body {
     z-index: 2;
@@ -889,22 +873,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 @keyframes walk-shadow {
-  from { opacity: 0; transform: translateX(-39%); }
+  from { opacity: .3; transform: translateX(-39%); }
   22% { opacity: .27; }
   to { opacity: .38; transform: translateX(0); }
 }
 
 @keyframes letter-slide {
-  from { opacity: 0; transform: translateX(-28%); }
+  from { transform: translateX(-10%); }
 }
 @keyframes letter-drop {
-  from { opacity: 0; transform: translateY(-24%); }
+  from { transform: translateY(-9%); }
 }
 @keyframes letter-turn {
-  from { opacity: 0; transform: translateX(4%) rotateY(-29deg); }
+  from { transform: rotateY(-12deg); }
 }
 @keyframes letter-tilt {
-  from { opacity: 0; transform: translateY(-20%) rotate(3deg); }
+  from { transform: translateY(-8%) rotate(1.5deg); }
 }
 
 .hero-entered .header--hero .brand__text { animation: hero-ui-in 1.35s .9s ease-in-out both; }
@@ -923,8 +907,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-entered .hero__actions a:focus-visible { animation: none; }
 
 @keyframes hero-fade { from { opacity: 0; } }
-@keyframes hero-ui-in { from { opacity: 0; translate: 0 6px; } }
-@keyframes hero-link-in { from { opacity: 0; translate: -6px 0; } }
+@keyframes hero-ui-in { from { opacity: .35; translate: 0 4px; } }
+@keyframes hero-link-in { from { opacity: .35; translate: -4px 0; } }
 @keyframes hero-rule-in { from { scale: 0 1; } }
 .hero__intro::after { transform-origin: left; }
 
@@ -985,6 +969,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .intro-loader, .scroll-progress, .hero__flight { display: none; }
+  .intro-loader, .intro-pending .intro-loader[hidden], .scroll-progress, .hero__flight { display: none !important; }
   .reveal-pending { opacity: 1; translate: none; }
 }
