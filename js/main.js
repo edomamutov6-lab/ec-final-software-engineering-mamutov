@@ -32,7 +32,7 @@ const heroLayers = Array.from(document.querySelectorAll(".hero__art, .hero__stud
 if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
   loader.hidden = false;
   const started = performance.now();
-  const limit = window.setTimeout(finishIntro, 1450);
+  const limit = window.setTimeout(finishIntro, 2750);
 
   function finishIntro() {
     if (loader.classList.contains("is-leaving")) return;
@@ -43,7 +43,7 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
     animateStudentWalk();
     loader.classList.add("is-leaving");
     const hide = () => { loader.hidden = true; };
-    const fallback = window.setTimeout(hide, 3250);
+    const fallback = window.setTimeout(hide, 1450);
     loader.addEventListener("animationend", (event) => {
       if (event.target !== loader) return;
       window.clearTimeout(fallback);
@@ -56,7 +56,7 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
   Promise.allSettled(heroLayers.map((layer) => layer.decode())).then(() => {
     if (!loader.classList.contains("is-leaving")) {
       window.clearTimeout(limit);
-      window.setTimeout(finishIntro, Math.max(0, 480 - (performance.now() - started)));
+      window.setTimeout(finishIntro, Math.max(0, 2480 - (performance.now() - started)));
     }
   });
 }

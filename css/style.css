@@ -720,51 +720,111 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   position: fixed;
   inset: 0;
   z-index: 80;
+  isolation: isolate;
   display: grid;
   place-items: center;
+  overflow: hidden;
   pointer-events: none;
-  color: var(--c-dark);
-  isolation: isolate;
-  background: var(--hero-paper);
+  color: #19232c;
+  background: #e7e3db;
 }
-.intro-loader::before {
+.intro-loader::before,
+.intro-loader::after {
   content: "";
   position: absolute;
+  pointer-events: none;
+}
+.intro-loader::before {
+  z-index: -2;
+  inset: -4%;
+  background: linear-gradient(155deg, #e2ecf17d, #f2eee471 58%, #d9cebb75),
+    url("../assets/hero-campus.webp") center / cover;
+  filter: blur(12px);
+}
+.intro-loader::after {
   z-index: -1;
   inset: 0;
-  background: linear-gradient(#f3f1edb3, #f3f1edb3), url("../assets/hero-campus.webp") center / cover;
-  filter: blur(16px);
-  transform: scale(1.045);
-  will-change: opacity;
+  background: radial-gradient(ellipse at 50% 44%, #fffbf2 0%, #fdf8edde 25%, #f5eed947 57%, #a7b2bc35 100%);
 }
 .intro-loader__brand {
   display: grid;
   justify-items: center;
+  padding: var(--s-5);
   text-align: center;
-  animation: loader-brand .68s ease-out both;
+  animation: loader-brand .84s var(--ease) both;
 }
-.intro-loader__brand img { border-radius: 50%; margin-bottom: var(--s-4); }
-.intro-loader__brand strong { font: 700 clamp(1.6rem, 4vw, 3rem)/1.1 var(--hero-type); }
-.intro-loader__brand span { margin-top: var(--s-1); font-size: .9rem; }
+.intro-loader__seal {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: clamp(112px, 19vw, 154px);
+  aspect-ratio: 1;
+  margin-bottom: clamp(24px, 4.2vh, 42px);
+  border: 1px solid #b6944638;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 25%, #fffaf0, #ece3d07a);
+  box-shadow: 0 14px 40px #5f4e3324, inset 0 0 0 5px #fffcf572;
+}
+.intro-loader__seal::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border: 1px solid transparent;
+  border-top-color: #bc902f;
+  border-right-color: #e1c078;
+  border-radius: 50%;
+  animation: loader-orbit 2.55s cubic-bezier(.35, .05, .25, 1) both;
+}
+.intro-loader__seal img {
+  width: 69%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 3px 12px #70581724;
+}
+.intro-loader__brand strong {
+  font: 700 clamp(2.65rem, 6.6vw, 5.8rem)/.98 var(--hero-type);
+  letter-spacing: -.075em;
+}
+.intro-loader__brand > span {
+  margin-top: var(--s-3);
+  color: #44515b;
+  font: 700 clamp(.65rem, 1.5vw, .85rem)/1.4 var(--f-body);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
 .intro-loader__line {
-  width: min(48vw, 200px);
+  position: relative;
+  width: min(54vw, 232px);
   height: 2px;
-  margin-top: var(--s-5);
-  background: var(--hero-yellow);
-  transform-origin: left;
-  animation: loader-line 1.35s cubic-bezier(.12, .72, .25, 1) both;
+  margin-top: clamp(28px, 5.8vh, 64px);
+  overflow: hidden;
+  border-radius: 2px;
+  background: #6d551f24;
 }
-.intro-loader.is-leaving { animation: loader-clear 3s cubic-bezier(.32, 0, .3, 1) both; }
-.intro-loader.is-leaving .intro-loader__brand { animation: loader-brand-out .7s ease-in-out both; }
+.intro-loader__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #aa7523, #dfb24d 75%, #ffe39c);
+  transform-origin: left;
+  animation: loader-line 2.48s cubic-bezier(.24, .44, .29, 1) both;
+}
+.intro-loader.is-leaving { animation: loader-clear 1.3s cubic-bezier(.34, 0, .28, 1) both; }
+.intro-loader.is-leaving .intro-loader__brand { animation: loader-brand-out .58s var(--ease) both; }
 @keyframes loader-brand {
-  from { opacity: 0; filter: blur(5px); }
+  from { opacity: 0; transform: translateY(13px) scale(.98); }
 }
 @keyframes loader-brand-out {
-  to { opacity: 0; filter: blur(5px); }
+  to { opacity: 0; transform: translateY(-9px) scale(1.015); }
+}
+@keyframes loader-orbit {
+  from { transform: rotate(-115deg); }
+  to { transform: rotate(232deg); }
 }
 @keyframes loader-line { from { transform: scaleX(0); } }
 @keyframes loader-clear {
-  35% { opacity: .28; }
   to { opacity: 0; }
 }
 
