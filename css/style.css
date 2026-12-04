@@ -202,6 +202,70 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   object-fit: cover;
 }
 
+.hero__sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero__cloud {
+  position: absolute;
+  width: 34%;
+  height: 44%;
+  background:
+    radial-gradient(ellipse at 37% 56%, #fff 5%, transparent 55%),
+    radial-gradient(ellipse at 58% 49%, #fff 8%, transparent 56%),
+    radial-gradient(ellipse at 70% 61%, #fff 2%, transparent 47%);
+  filter: blur(.42cqw);
+}
+.hero__cloud--near {
+  top: 16%;
+  left: 11%;
+  opacity: .62;
+  animation: campus-cloud-drift 38s ease-in-out infinite alternate;
+}
+.hero__cloud--far {
+  top: 3%;
+  left: 62%;
+  opacity: .38;
+  animation: campus-cloud-drift 54s ease-in-out -12s infinite alternate-reverse;
+}
+.hero__plane {
+  position: absolute;
+  top: 58%;
+  left: -6%;
+  width: 3.8%;
+  aspect-ratio: 2.35;
+  background: #647687;
+  clip-path: polygon(0 55%, 10% 53%, 5% 31%, 13% 31%, 25% 50%, 45% 48%, 29% 10%, 37% 8%, 64% 47%, 88% 45%, 100% 52%, 96% 58%, 63% 61%, 43% 94%, 34% 94%, 44% 61%, 18% 61%, 8% 68%);
+  animation: campus-flight 34s linear -7s infinite;
+}
+.hero__campus-sign {
+  position: absolute;
+  top: 29.4%;
+  left: 77%;
+  padding: .24em .6em;
+  color: var(--c-on-dark);
+  background: #253039;
+  font: 700 clamp(3px, .74cqw, 18px)/1.1 var(--f-body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transform: skewY(10deg);
+  box-shadow: 0 .12em .25em #17202880;
+  white-space: nowrap;
+}
+@keyframes campus-cloud-drift {
+  from { translate: -4cqw 0; }
+  to { translate: 7cqw .3cqw; }
+}
+@keyframes campus-flight {
+  0%, 4% { opacity: 0; translate: 0 0; }
+  10% { opacity: .68; }
+  69% { opacity: .68; }
+  77%, 100% { opacity: 0; translate: 110cqw -8cqw; }
+}
+
 .hero__letters {
   position: absolute;
   inset: 0;
@@ -227,6 +291,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   inset: auto 34% 8%;
   height: 3.5%;
   opacity: .38;
+  translate: var(--student-shadow-x, 0%) 0;
 }
 
 .hero__letter {
@@ -716,9 +781,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-entered .hero__letters::before { animation: hero-fade 1.65s .4s ease both; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-entered:not(.hero-settled) .hero__student {
-    animation: student-walk 3.24s .18s linear both;
-  }
+  .hero-entered:not(.hero-settled) .hero__student { opacity: 0; }
   .hero-entered:not(.hero-settled) .hero__student-body {
     z-index: 2;
     clip-path: polygon(0 0, 100% 0, 100% 30%, 59% 30%, 62% 44%, 67% 50%, 65% 61%, 0 62%);
@@ -727,68 +790,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     display: block;
     clip-path: polygon(50% 29%, 65% 29%, 98% 49%, 98% 58%, 66% 58%, 53% 44%);
     transform-origin: 55% 31%;
-    animation: student-arm-swing 3.24s .18s ease-in-out both;
   }
   .hero-entered:not(.hero-settled) .hero__student-leg {
     display: block;
     transform-origin: 44% 59%;
-    animation-duration: 3.24s;
-    animation-delay: .18s;
-    animation-timing-function: ease-in-out;
-    animation-fill-mode: both;
   }
   .hero-entered:not(.hero-settled) .hero__student-leg--back {
     clip-path: polygon(0 57%, 45% 57%, 46% 70%, 45% 100%, 0 100%);
-    animation-name: student-back-stride;
   }
   .hero-entered:not(.hero-settled) .hero__student-leg--front {
     z-index: 1;
     clip-path: polygon(33% 57%, 67% 57%, 67% 61%, 100% 61%, 100% 100%, 43% 100%, 43% 69%);
-    animation-name: student-front-stride;
   }
-  .hero-entered:not(.hero-settled) .hero__scene::after {
-    animation: student-shadow 3.24s .18s linear both;
-  }
-}
-
-/* Три переноса веса, затем короткий шаг с затуханием. */
-@keyframes student-walk {
-  from { opacity: 0; translate: -104% 0; rotate: -1.3deg; }
-  16% { opacity: 1; translate: -85% -1.15%; rotate: .7deg; }
-  32% { translate: -66% .1%; rotate: -.8deg; }
-  48% { translate: -47% -1%; rotate: .6deg; }
-  64% { translate: -28% 0; rotate: -.65deg; }
-  80% { translate: -10% -.8%; rotate: .45deg; animation-timing-function: cubic-bezier(.12, .55, .3, 1); }
-  to { translate: 0 0; rotate: 0deg; }
-}
-@keyframes student-back-stride {
-  0%, 32%, 64% { rotate: 1deg; }
-  8%, 40%, 72% { rotate: -19deg; }
-  16%, 48% { rotate: -34deg; }
-  24%, 56% { rotate: -18deg; }
-  84% { rotate: -12deg; }
-  to { rotate: 0deg; }
-}
-@keyframes student-front-stride {
-  0%, 32%, 64% { rotate: -1deg; }
-  8%, 40%, 72% { rotate: 17deg; }
-  16%, 48% { rotate: 34deg; }
-  24%, 56% { rotate: 19deg; }
-  84% { rotate: 10deg; }
-  to { rotate: 0deg; }
-}
-@keyframes student-arm-swing {
-  0%, 32%, 64% { rotate: 4deg; }
-  16%, 48% { rotate: 20deg; }
-  80% { rotate: 12deg; }
-  to { rotate: 0deg; }
-}
-@keyframes student-shadow {
-  from { opacity: 0; translate: -74% 0; scale: .9 1; }
-  16% { opacity: .31; translate: -59% 0; }
-  64% { opacity: .34; translate: -19% 0; }
-  80% { translate: -7% 0; animation-timing-function: ease-out; }
-  to { opacity: .38; translate: 0 0; scale: 1; }
 }
 
 @keyframes letter-slide {
@@ -890,6 +903,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .intro-loader, .scroll-progress { display: none; }
+  .intro-loader, .scroll-progress, .hero__plane { display: none; }
   .reveal-pending { opacity: 1; translate: none; }
 }

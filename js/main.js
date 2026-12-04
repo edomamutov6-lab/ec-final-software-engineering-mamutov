@@ -39,13 +39,8 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
     window.clearTimeout(limit);
     document.removeEventListener("pointerdown", finishIntro);
     document.removeEventListener("keydown", finishIntro);
-    const student = document.querySelector(".hero__student");
-    student.addEventListener("animationend", (event) => {
-      if (event.animationName === "student-walk") {
-        document.documentElement.classList.add("hero-settled");
-      }
-    });
     document.documentElement.classList.add("hero-entered");
+    animateStudentWalk();
     loader.classList.add("is-leaving");
     const hide = () => { loader.hidden = true; };
     const fallback = window.setTimeout(hide, 3250);
@@ -64,6 +59,87 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
       window.setTimeout(finishIntro, Math.max(0, 480 - (performance.now() - started)));
     }
   });
+}
+
+/* Координаты шага заданы в системе исходного портрета 661 × 1120. */
+function animateStudentWalk() {
+  const scene = document.querySelector(".hero__scene");
+  const student = scene.querySelector(".hero__student");
+  const arm = student.querySelector(".hero__student-arm");
+  const backLeg = student.querySelector(".hero__student-leg--back");
+  const frontLeg = student.querySelector(".hero__student-leg--front");
+  const hip = { x: 291, y: 661 };
+  const backFoot = { x: 103, y: 1110 };
+  const frontFoot = { x: 547, y: 1101 };
+  const distance = 640;
+  const duration = 3400;
+  const strides = [
+    { start: .02, end: .31, foot: backFoot, from: backFoot.x - distance, to: -54, lift: 42 },
+    { start: .31, end: .68, foot: frontFoot, from: frontFoot.x - distance, to: frontFoot.x, lift: 58 },
+    { start: .68, end: .94, foot: backFoot, from: -54, to: backFoot.x, lift: 24 },
+  ];
+  const startTime = performance.now() + 140;
+
+  function placeLeg(leg, foot, targetX, lift, bodyX, bodyY) {
+    const baseX = foot.x - hip.x;
+    const baseY = foot.y - hip.y;
+    const plantedX = targetX - hip.x - bodyX;
+    const plantedY = foot.y - hip.y - bodyY - lift;
+    const angle = Math.atan2(plantedY, plantedX) - Math.atan2(baseY, baseX);
+    const scale = Math.hypot(plantedX, plantedY) / Math.hypot(baseX, baseY);
+    leg.style.transform = `rotate(${angle}rad) scale(${scale})`;
+  }
+
+  function draw(now) {
+    const progress = Math.min(1, Math.max(0, (now - startTime) / duration));
+
+    if (progress === 1 || reducedMotion.matches) {
+      document.documentElement.classList.add("hero-settled");
+      for (const element of [scene, student, arm, backLeg, frontLeg]) {
+        element.removeAttribute("style");
+      }
+      return;
+    }
+
+    let backX = backFoot.x - distance;
+    let frontX = frontFoot.x - distance;
+    let backLift = 0;
+    let frontLift = 0;
+    let armSwing = 0;
+    let bodyY = 0;
+
+    strides.forEach((stride, index) => {
+      const phase = Math.min(1, Math.max(0, (progress - stride.start) / (stride.end - stride.start)));
+      const blend = phase * phase * (3 - 2 * phase);
+      const x = stride.from + (stride.to - stride.from) * blend;
+      const arc = Math.sin(Math.PI * phase);
+      const lift = stride.lift * arc;
+
+      if (stride.foot === backFoot) {
+        if (progress >= stride.start || index === 0) {
+          backX = x;
+          backLift = lift;
+        }
+      } else {
+        frontX = x;
+        frontLift = lift;
+      }
+      armSwing += arc * (index === 1 ? 13 : -9) * (1 - .65 * progress);
+      bodyY -= arc * (10 - index * 3);
+    });
+
+    // Горизонтальная скорость непрерывно падает до нуля перед остановкой.
+    const bodyX = -distance * (1 - progress) ** 1.65;
+    student.style.translate = `${bodyX / 661 * 100}% ${bodyY / 1120 * 100}%`;
+    student.style.opacity = Math.min(progress * 8, 1);
+    arm.style.rotate = `${armSwing}deg`;
+    scene.style.setProperty("--student-shadow-x", `${bodyX / 9}%`);
+    placeLeg(backLeg, backFoot, backX, backLift, bodyX, bodyY);
+    placeLeg(frontLeg, frontFoot, frontX, frontLift, bodyX, bodyY);
+    requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(draw);
 }
 
 /* ===== Появление блоков ===== */
