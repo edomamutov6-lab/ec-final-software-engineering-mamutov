@@ -39,10 +39,16 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
     window.clearTimeout(limit);
     document.removeEventListener("pointerdown", finishIntro);
     document.removeEventListener("keydown", finishIntro);
+    const student = document.querySelector(".hero__student");
+    student.addEventListener("animationend", (event) => {
+      if (event.animationName === "student-walk") {
+        document.documentElement.classList.add("hero-settled");
+      }
+    });
     document.documentElement.classList.add("hero-entered");
     loader.classList.add("is-leaving");
     const hide = () => { loader.hidden = true; };
-    const fallback = window.setTimeout(hide, 2100);
+    const fallback = window.setTimeout(hide, 3250);
     loader.addEventListener("animationend", (event) => {
       if (event.target !== loader) return;
       window.clearTimeout(fallback);
