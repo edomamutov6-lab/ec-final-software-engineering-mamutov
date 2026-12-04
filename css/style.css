@@ -567,12 +567,123 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ===== Анимации ===== */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
-.reveal.is-visible { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--c-on-dark);
+  background: color-mix(in srgb, var(--c-dark) 82%, transparent);
+  backdrop-filter: blur(24px) saturate(.65);
+  -webkit-backdrop-filter: blur(24px) saturate(.65);
+}
+.intro-loader__brand {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  animation: loader-brand .5s var(--ease) both;
+}
+.intro-loader__brand img { border-radius: 50%; margin-bottom: var(--s-4); }
+.intro-loader__brand strong { font: 700 clamp(1.6rem, 4vw, 3rem)/1.1 var(--hero-type); }
+.intro-loader__brand span { margin-top: var(--s-1); font-size: .9rem; }
+.intro-loader__line {
+  width: min(48vw, 200px);
+  height: 2px;
+  margin-top: var(--s-5);
+  background: var(--hero-yellow);
+  transform-origin: left;
+  animation: loader-line 1.35s cubic-bezier(.12, .72, .25, 1) both;
+}
+.intro-loader.is-leaving { animation: loader-exit .64s var(--ease) both; }
+.intro-loader.is-leaving .intro-loader__line { animation-duration: .24s; }
+@keyframes loader-brand {
+  from { opacity: 0; transform: translateY(16px) scale(.95); filter: blur(8px); }
+}
+@keyframes loader-line { from { transform: scaleX(0); } }
+@keyframes loader-exit {
+  from { clip-path: inset(0); }
+  to { opacity: 0; clip-path: inset(0 0 100% 0); }
+}
+
+.hero { overflow: clip; }
+.hero-entered .hero__art { animation: hero-art-enter 1.2s var(--ease) both; }
+.hero-entered .hero__intro { animation: hero-copy-enter .85s .14s var(--ease) both; }
+.hero-entered .hero__actions { animation: hero-copy-enter .8s .32s var(--ease) both; }
+.hero-entered .hero__facts { animation: hero-copy-enter .8s .42s var(--ease) both; }
+@keyframes hero-art-enter {
+  from { transform: scale(1.08) translateY(12px); filter: blur(12px); }
+}
+@keyframes hero-copy-enter {
+  from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+}
+
+.reveal-pending {
+  opacity: 0;
+  translate: 0 32px;
+  scale: .98;
+}
+.reveal-pending.is-visible {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  animation: content-enter .78s var(--reveal-delay, 0ms) var(--ease) both;
+}
+.reveal-pending:focus-within {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  animation: none;
+}
+@keyframes content-enter {
+  from { opacity: 0; translate: 0 32px; scale: .98; }
+}
+
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    position: fixed;
+    z-index: 60;
+    inset: 0 0 auto;
+    display: block;
+    height: 3px;
+    pointer-events: none;
+    background: var(--hero-yellow);
+    transform-origin: left;
+    animation: page-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes page-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) {
+    .hero__stage {
+      view-timeline: --hero-scroll block;
+    }
+    .hero__art {
+      animation: hero-parallax linear both;
+      animation-timeline: --hero-scroll;
+      animation-range: exit 0% exit 100%;
+    }
+    .hero-entered .hero__art {
+      animation: hero-art-enter 1.2s var(--ease) both, hero-parallax linear both;
+      animation-timeline: auto, --hero-scroll;
+      animation-range: normal, exit 0% exit 100%;
+    }
+    @keyframes hero-parallax {
+      from { translate: 0 0; }
+      to { translate: 0 17%; }
+    }
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .intro-loader, .scroll-progress { display: none; }
+  .reveal-pending { opacity: 1; translate: none; scale: none; }
 }

@@ -24,23 +24,58 @@ nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMe
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
-/* ===== Появление блоков ===== */
-const reveals = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        io.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-  reveals.forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 3) * 70}ms`;
-    io.observe(el);
+/* ===== Заставка первого экрана ===== */
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const loader = document.querySelector(".intro-loader");
+const heroArt = document.querySelector(".hero__art");
+
+if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
+  loader.hidden = false;
+  const started = performance.now();
+  const limit = window.setTimeout(finishIntro, 1450);
+
+  function finishIntro() {
+    if (loader.classList.contains("is-leaving")) return;
+    window.clearTimeout(limit);
+    document.removeEventListener("pointerdown", finishIntro);
+    document.removeEventListener("keydown", finishIntro);
+    document.documentElement.classList.add("hero-entered");
+    loader.classList.add("is-leaving");
+    window.setTimeout(() => { loader.hidden = true; }, 650);
+  }
+
+  document.addEventListener("pointerdown", finishIntro, { once: true, passive: true });
+  document.addEventListener("keydown", finishIntro, { once: true });
+  heroArt.decode().catch(() => {}).then(() => {
+    if (!loader.classList.contains("is-leaving")) {
+      window.clearTimeout(limit);
+      window.setTimeout(finishIntro, Math.max(0, 480 - (performance.now() - started)));
+    }
   });
-} else {
-  reveals.forEach((el) => el.classList.add("is-visible"));
+}
+
+/* ===== Появление блоков ===== */
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const reveals = document.querySelectorAll(".reveal, .roadmap, .roadmap__panel:first-of-type .card");
+  const observer = new IntersectionObserver((entries) => {
+    const delays = new Map();
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+
+      const element = entry.target;
+      const group = element.parentElement;
+      const delay = delays.get(group) ?? 0;
+      element.style.setProperty("--reveal-delay", `${delay}ms`);
+      element.classList.add("is-visible");
+      delays.set(group, Math.min(delay + 80, 240));
+      observer.unobserve(element);
+    }
+  }, { threshold: 0, rootMargin: "0px 0px -12px 0px" });
+
+  for (const element of reveals) {
+    element.classList.add("reveal-pending");
+    observer.observe(element);
+  }
 }
 
 /* ===== Дорожная карта ===== */
