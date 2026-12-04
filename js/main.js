@@ -39,11 +39,12 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
     window.clearTimeout(limit);
     document.removeEventListener("pointerdown", finishIntro);
     document.removeEventListener("keydown", finishIntro);
+    flyLogoIntoHeader();
     document.documentElement.classList.add("hero-entered");
     animateStudentWalk();
     loader.classList.add("is-leaving");
     const hide = () => { loader.hidden = true; };
-    const fallback = window.setTimeout(hide, 1450);
+    const fallback = window.setTimeout(hide, 1650);
     loader.addEventListener("animationend", (event) => {
       if (event.target !== loader) return;
       window.clearTimeout(fallback);
@@ -59,6 +60,53 @@ if (!reducedMotion.matches && !location.hash && window.scrollY === 0) {
       window.setTimeout(finishIntro, Math.max(0, 2480 - (performance.now() - started)));
     }
   });
+}
+
+function flyLogoIntoHeader() {
+  const source = loader.querySelector(".intro-loader__seal img");
+  const target = document.querySelector(".header--hero .brand__logo");
+  if (reducedMotion.matches || typeof source.animate !== "function") return;
+
+  const origin = source.getBoundingClientRect();
+  const destination = target.getBoundingClientRect();
+  if (!origin.width || !destination.width) return;
+
+  const logo = source.cloneNode();
+  logo.className = "intro-logo-flight";
+  logo.setAttribute("aria-hidden", "true");
+  Object.assign(logo.style, {
+    left: `${origin.left}px`,
+    top: `${origin.top}px`,
+    width: `${origin.width}px`,
+    height: `${origin.height}px`,
+  });
+  document.body.append(logo);
+  const initialOpacity = getComputedStyle(loader.querySelector(".intro-loader__brand")).opacity;
+  source.classList.add("is-in-flight");
+  target.classList.add("is-in-flight");
+
+  const x = destination.left - origin.left;
+  const y = destination.top - origin.top;
+  const scale = destination.width / origin.width;
+  const flight = logo.animate([
+    { transform: "translate(0, 0) scale(1)", opacity: initialOpacity },
+    { transform: `translate(${x * .66}px, ${y * .79}px) scale(${.34 + scale * .66})`, opacity: 1, offset: .73 },
+    { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 1 },
+  ], { duration: 1390, easing: "cubic-bezier(.42, 0, .22, 1)", fill: "both" });
+
+  function land() {
+    if (!logo.isConnected) return;
+    window.removeEventListener("resize", land);
+    reducedMotion.removeEventListener("change", land);
+    source.classList.remove("is-in-flight");
+    target.classList.remove("is-in-flight");
+    logo.remove();
+    flight.cancel();
+  }
+
+  window.addEventListener("resize", land);
+  reducedMotion.addEventListener("change", land);
+  flight.finished.then(land, land);
 }
 
 /* Координаты шага заданы в системе исходного портрета 661 × 1120. */
