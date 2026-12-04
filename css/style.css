@@ -305,7 +305,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   inset: auto 34% 8%;
   height: 3.5%;
   opacity: .38;
-  translate: var(--student-shadow-x, 0%) 0;
 }
 
 .hero__letter {
@@ -743,9 +742,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   place-items: center;
   pointer-events: none;
   color: var(--c-dark);
-  background: color-mix(in srgb, var(--hero-paper) 72%, transparent);
-  backdrop-filter: blur(17px) saturate(.85);
-  -webkit-backdrop-filter: blur(17px) saturate(.85);
+  isolation: isolate;
+  background: var(--hero-paper);
+}
+.intro-loader::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(#f3f1edb3, #f3f1edb3), url("../assets/hero-campus.webp") center / cover;
+  filter: blur(16px);
+  transform: scale(1.045);
+  will-change: opacity;
 }
 .intro-loader__brand {
   display: grid;
@@ -774,16 +782,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @keyframes loader-line { from { transform: scaleX(0); } }
 @keyframes loader-clear {
-  35% {
-    background: color-mix(in srgb, var(--hero-paper) 16%, transparent);
-    backdrop-filter: blur(6px) saturate(.94);
-    -webkit-backdrop-filter: blur(6px) saturate(.94);
-  }
-  to {
-    background: transparent;
-    backdrop-filter: blur(0) saturate(1);
-    -webkit-backdrop-filter: blur(0) saturate(1);
-  }
+  35% { opacity: .28; }
+  to { opacity: 0; }
 }
 
 .hero { overflow: clip; }
@@ -797,7 +797,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-entered:not(.hero-settled) .hero__student {
     opacity: 0;
-    will-change: translate, opacity;
+    will-change: transform, opacity;
+  }
+  .hero-entered .hero__scene::after {
+    animation: walk-shadow 3.9s .14s ease-out both;
   }
   .hero-entered:not(.hero-settled) .hero__student-body {
     z-index: 2;
@@ -807,7 +810,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     display: block;
     clip-path: polygon(50% 29%, 65% 29%, 98% 49%, 98% 58%, 66% 58%, 53% 44%);
     transform-origin: 55% 31%;
-    will-change: rotate;
+    will-change: transform;
   }
   .hero-entered:not(.hero-settled) .hero__student-leg {
     display: block;
@@ -821,6 +824,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     z-index: 1;
     clip-path: polygon(33% 57%, 67% 57%, 67% 61%, 100% 61%, 100% 100%, 43% 100%, 43% 69%);
   }
+}
+
+@keyframes walk-shadow {
+  from { opacity: 0; transform: translateX(-39%); }
+  22% { opacity: .27; }
+  to { opacity: .38; transform: translateX(0); }
 }
 
 @keyframes letter-slide {

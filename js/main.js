@@ -72,35 +72,33 @@ function animateStudentWalk() {
   const backFoot = { x: 103, y: 1110 };
   const frontFoot = { x: 547, y: 1101 };
   const distance = 350;
-  const duration = 3700;
+  const timing = { duration: 3900, delay: 140, fill: "both" };
   const strides = [
     { start: .02, end: .33, foot: backFoot, from: backFoot.x - distance, to: 26, lift: 25 },
     { start: .33, end: .70, foot: frontFoot, from: frontFoot.x - distance, to: frontFoot.x, lift: 32 },
     { start: .70, end: .95, foot: backFoot, from: 26, to: backFoot.x, lift: 12 },
   ];
-  const startTime = performance.now() + 140;
+  if (reducedMotion.matches || typeof student.animate !== "function") {
+    document.documentElement.classList.add("hero-settled");
+    return;
+  }
 
-  function placeLeg(leg, foot, targetX, lift, bodyX, bodyY) {
+  const tracks = { student: [], arm: [], backLeg: [], frontLeg: [] };
+
+  function legTransform(foot, targetX, lift, bodyX, bodyY) {
     const baseX = foot.x - hip.x;
     const baseY = foot.y - hip.y;
     const plantedX = targetX - hip.x - bodyX;
     const plantedY = foot.y - hip.y - bodyY - lift;
     const angle = Math.atan2(plantedY, plantedX) - Math.atan2(baseY, baseX);
     const scale = Math.hypot(plantedX, plantedY) / Math.hypot(baseX, baseY);
-    leg.style.transform = `rotate(${angle}rad) scale(${scale})`;
+    return `rotate(${angle}rad) scale(${scale})`;
   }
 
-  function draw(now) {
-    const progress = Math.min(1, Math.max(0, (now - startTime) / duration));
-
-    if (progress === 1 || reducedMotion.matches) {
-      document.documentElement.classList.add("hero-settled");
-      for (const element of [scene, student, arm, backLeg, frontLeg]) {
-        element.removeAttribute("style");
-      }
-      return;
-    }
-
+  // Заранее рассчитываем позы, чтобы браузер воспроизводил их без JS на каждом кадре.
+  const frameCount = 120;
+  for (let frame = 0; frame <= frameCount; frame += 1) {
+    const progress = frame / frameCount;
     let backX = backFoot.x - distance;
     let frontX = frontFoot.x - distance;
     let backLift = 0;
@@ -130,17 +128,31 @@ function animateStudentWalk() {
 
     // Плавный старт и остановка с нулевой горизонтальной скоростью.
     const bodyX = -distance * (1 - progress ** 1.2) ** 1.65;
-    student.style.translate = `${bodyX / 661 * 100}% ${bodyY / 1120 * 100}%`;
     const fade = Math.min(progress / .16, 1);
-    student.style.opacity = fade * fade * (3 - 2 * fade);
-    arm.style.rotate = `${armSwing}deg`;
-    scene.style.setProperty("--student-shadow-x", `${bodyX / 9}%`);
-    placeLeg(backLeg, backFoot, backX, backLift, bodyX, bodyY);
-    placeLeg(frontLeg, frontFoot, frontX, frontLift, bodyX, bodyY);
-    requestAnimationFrame(draw);
+    tracks.student.push({
+      transform: `translate(${bodyX / 661 * 100 - 50}%, ${bodyY / 1120 * 100}%)`,
+      opacity: fade * fade * (3 - 2 * fade),
+    });
+    tracks.arm.push({ transform: `rotate(${armSwing}deg)` });
+    tracks.backLeg.push({ transform: legTransform(backFoot, backX, backLift, bodyX, bodyY) });
+    tracks.frontLeg.push({ transform: legTransform(frontFoot, frontX, frontLift, bodyX, bodyY) });
   }
 
-  requestAnimationFrame(draw);
+  const animations = [
+    student.animate(tracks.student, timing),
+    arm.animate(tracks.arm, timing),
+    backLeg.animate(tracks.backLeg, timing),
+    frontLeg.animate(tracks.frontLeg, timing),
+  ];
+
+  function settle() {
+    reducedMotion.removeEventListener("change", settle);
+    document.documentElement.classList.add("hero-settled");
+    animations.forEach((animation) => animation.cancel());
+  }
+
+  reducedMotion.addEventListener("change", settle);
+  Promise.all(animations.map((animation) => animation.finished)).then(settle, settle);
 }
 
 /* ===== Появление блоков ===== */
