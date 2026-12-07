@@ -235,7 +235,7 @@ function animateStudentWalk() {
 
 /* ===== Появление блоков ===== */
 if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  const reveals = document.querySelectorAll(".reveal, .roadmap, .roadmap__panel:first-of-type .card");
+  const reveals = document.querySelectorAll(".reveal");
   const observer = new IntersectionObserver((entries) => {
     const delays = new Map();
     for (const entry of entries) {
@@ -257,45 +257,135 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   }
 }
 
-/* ===== Дорожная карта ===== */
-const roadmapTabs = document.querySelector(".roadmap__tabs");
-const yearTabs = Array.from(roadmapTabs.querySelectorAll('[role="tab"]'));
-const yearPanels = yearTabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+/* ===== Программа: ноутбук студента ===== */
+const lab = document.querySelector("[data-lab]");
+if (lab && !reducedMotion.matches) initLab(lab);
 
-function selectYear(selectedIndex) {
-  yearTabs.forEach((tab, index) => {
-    const selected = index === selectedIndex;
-    tab.setAttribute("aria-selected", String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    yearPanels[index].hidden = !selected;
+function initLab(root) {
+  const sticky = root.querySelector(".lab__sticky");
+  const stage = root.querySelector(".lab__stage");
+  const body = root.querySelector(".laptop__body");
+  const lid = root.querySelector(".laptop__lid");
+  const cmd = root.querySelector("[data-lab-cmd]");
+  const wins = Array.from(root.querySelectorAll(".subj"));
+  const wide = window.matchMedia("(min-width: 1024px) and (min-height: 640px)");
+
+  // Финальные места окон вокруг ноутбука (от центра сцены 1200×760)
+  const slots = [
+    { x: -415, y: -250, ry: 16 },
+    { x: 415, y: -250, ry: -16 },
+    { x: -455, y: 12, ry: 22 },
+    { x: 455, y: 12, ry: -22 },
+    { x: -430, y: 250, ry: 16 },
+    { x: 430, y: 250, ry: -16 },
+  ];
+  const origin = { x: 0, y: -110 }; // центр экрана ноутбука
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  let pinned = false;
+  let mouse = { x: 0, y: 0 };
+  let smooth = { x: 0, y: 0 };
+  let frame = 0;
+  let visible = false;
+  let lastCmd = "";
+
+  root.classList.add("lab--js");
+
+  // --- Обычный режим: открыть крышку и перевернуть окна при появлении ---
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (entry.target.classList.contains("laptop")) root.classList.add("is-open");
+      else entry.target.classList.add("is-in");
+      io.unobserve(entry.target);
+    }
+  }, { threshold: .35 });
+  io.observe(root.querySelector(".laptop"));
+  wins.forEach((win) => io.observe(win));
+
+  function layout() {
+    pinned = wide.matches;
+    root.classList.toggle("lab--pinned", pinned);
+    if (!pinned) {
+      for (const el of [body, lid, ...wins]) el.removeAttribute("style");
+      wins.forEach((win) => win.classList.remove("is-current"));
+      return;
+    }
+    const scale = Math.min(1, sticky.clientWidth / 1220, sticky.clientHeight / 780);
+    stage.style.setProperty("--lab-scale", scale.toFixed(3));
+    render();
+  }
+
+  function render() {
+    if (!pinned) return;
+    const rect = root.getBoundingClientRect();
+    const total = root.offsetHeight - sticky.offsetHeight;
+    const top = parseFloat(getComputedStyle(sticky).top) || 0;
+    const p = clamp((top - rect.top) / total);
+
+    smooth.x += (mouse.x - smooth.x) * .08;
+    smooth.y += (mouse.y - smooth.y) * .08;
+
+    // Крышка и камера
+    const open = easeInOut(clamp(p / .17));
+    lid.style.setProperty("--lid", `${-88 + 98 * open}deg`);
+    body.style.setProperty("--cam", `${-34 + 12 * open + smooth.y * 4}deg`);
+    body.style.setProperty("--tilt", `${smooth.x * 9}deg`);
+    body.style.setProperty("--zoom", (.88 + .12 * open).toFixed(3));
+    lid.style.setProperty("--screen-on", clamp((open - .6) / .4).toFixed(2));
+    stage.style.setProperty("--hint", clamp(1 - p * 10).toFixed(2));
+
+    // Окна
+    let current = -1;
+    wins.forEach((win, i) => {
+      const start = .2 + i * .11;
+      const k = clamp((p - start) / .16);
+      const e = easeOut(k);
+      const s = slots[i];
+      const arc = Math.sin(Math.PI * e) * -70;
+      const x = origin.x + (s.x - origin.x) * e + smooth.x * 14 * e;
+      const y = origin.y + (s.y - origin.y) * e + arc + smooth.y * 10 * e;
+      const z = 40 - 40 * e;
+      const ry = s.ry * e + smooth.x * 6;
+      const rx = (1 - e) * 25 - smooth.y * 4;
+      const sc = .16 + .84 * e;
+      win.style.opacity = clamp(k * 5).toFixed(2);
+      win.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      win.style.visibility = k > 0 ? "visible" : "hidden";
+      if (k > .05) current = i;
+    });
+    wins.forEach((win, i) => win.classList.toggle("is-current", i === current && p < .97));
+
+    const name = current < 0 ? "course-1" : wins[current].dataset.cmd;
+    if (name !== lastCmd) { cmd.textContent = name; lastCmd = name; }
+  }
+
+  function loop() {
+    render();
+    frame = visible && pinned ? requestAnimationFrame(loop) : 0;
+  }
+  function start() { if (!frame && visible && pinned) frame = requestAnimationFrame(loop); }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    start();
+  }).observe(root);
+
+  sticky.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const r = sticky.getBoundingClientRect();
+    mouse.x = ((event.clientX - r.left) / r.width) * 2 - 1;
+    mouse.y = ((event.clientY - r.top) / r.height) * 2 - 1;
   });
+  sticky.addEventListener("pointerleave", () => { mouse = { x: 0, y: 0 }; });
+
+  wide.addEventListener("change", () => { layout(); start(); });
+  window.addEventListener("resize", layout);
+  layout();
 }
-
-yearTabs.forEach((tab, index) => {
-  const panel = yearPanels[index];
-  panel.setAttribute("role", "tabpanel");
-  panel.setAttribute("aria-labelledby", tab.id);
-  panel.tabIndex = 0;
-  tab.addEventListener("click", () => selectYear(index));
-
-  tab.addEventListener("keydown", (event) => {
-    const nextByKey = {
-      ArrowLeft: (index + yearTabs.length - 1) % yearTabs.length,
-      ArrowRight: (index + 1) % yearTabs.length,
-      Home: 0,
-      End: yearTabs.length - 1,
-    };
-    const nextIndex = nextByKey[event.key];
-    if (typeof nextIndex !== "number") return;
-
-    event.preventDefault();
-    selectYear(nextIndex);
-    yearTabs[nextIndex].focus();
-  });
-});
-
-selectYear(0);
-roadmapTabs.hidden = false;
 
 /* ===== Форма заявки ===== */
 const form = document.getElementById("form");

@@ -147,64 +147,94 @@
           <p class="section__lead">От первой веб-страницы до серверной логики. Учимся на английском и русском, с практикой на каждой паре.</p>
         </div>
 
-        <div class="roadmap">
-          <div class="roadmap__head">
-            <h3 id="roadmap-title">Дорожная карта обучения</h3>
-            <div class="roadmap__tabs" role="tablist" aria-labelledby="roadmap-title" hidden>
-              <button class="roadmap__tab" type="button" role="tab" id="year-tab-1" aria-controls="year-panel-1" aria-selected="true">1 курс</button>
-              <button class="roadmap__tab" type="button" role="tab" id="year-tab-2" aria-controls="year-panel-2" aria-selected="false" tabindex="-1">2 курс</button>
-              <button class="roadmap__tab" type="button" role="tab" id="year-tab-3" aria-controls="year-panel-3" aria-selected="false" tabindex="-1">3 курс</button>
+        <div class="lab" data-lab>
+          <div class="lab__sticky">
+            <div class="lab__stage">
+              <div class="laptop" aria-hidden="true">
+                <div class="laptop__body">
+                  <div class="laptop__lid">
+                    <div class="laptop__back"><span class="laptop__logo">LA</span></div>
+                    <div class="laptop__screen">
+                      <div class="screen__bar"><i></i><i></i><i></i><span>student@la:~</span></div>
+                      <div class="screen__code">
+                        <p><b>$</b> cd software-engineering</p>
+                        <p><b>$</b> open <span class="screen__cmd" data-lab-cmd>course-1</span><span class="screen__caret"></span></p>
+                        <p class="screen__dim">// 1 курс · 6 предметов</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="laptop__base">
+                    <div class="laptop__keys"></div>
+                    <div class="laptop__pad"></div>
+                  </div>
+                  <div class="laptop__front"></div>
+                </div>
+                <div class="laptop__shadow"></div>
+              </div>
+
+              <ol class="lab__subjects">
+                <li class="subj subj--front" data-cmd="frontend">
+                  <div class="subj__bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:3000</span></div>
+                  <div class="subj__art subj__art--browser" aria-hidden="true">
+                    <div class="art-code"><p><em>&lt;h1&gt;</em>Привет<em>&lt;/h1&gt;</em></p><p><em>&lt;button&gt;</em></p></div>
+                    <div class="art-page"><span class="art-page__h"></span><span class="art-page__l"></span><span class="art-page__btn"></span></div>
+                  </div>
+                  <h3>Frontend</h3>
+                  <p>Вёрстка и интерфейсы на HTML, CSS и JavaScript. Делаешь сайты, которые удобно открывать с телефона.</p>
+                </li>
+                <li class="subj subj--java" data-cmd="java">
+                  <div class="subj__bar" aria-hidden="true"><i></i><i></i><i></i><span>Student.java</span></div>
+                  <div class="subj__art subj__art--ide" aria-hidden="true">
+                    <p><em>class</em> Student {</p>
+                    <p>&nbsp;&nbsp;<em>void</em> learn() {</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;skills.<strong>add</strong>(<u>"OOP"</u>);</p>
+                    <p>&nbsp;&nbsp;}</p>
+                  </div>
+                  <h3>Java и Backend</h3>
+                  <p>Программирование на Java: логика, структуры данных, ООП. Основа для серверной разработки.</p>
+                </li>
+                <li class="subj subj--net" data-cmd="network">
+                  <div class="subj__bar" aria-hidden="true"><i></i><i></i><i></i><span>network.map</span></div>
+                  <div class="subj__art subj__art--net" aria-hidden="true">
+                    <span class="node">Сервер</span><span class="link"><i></i></span><span class="node node--hub">Роутер</span><span class="link link--late"><i></i></span><span class="node">Браузер</span>
+                  </div>
+                  <h3>Компьютерные сети</h3>
+                  <p>Как устроен интернет: протоколы, адресация, как данные доходят от сервера до браузера.</p>
+                </li>
+                <li class="subj subj--os" data-cmd="os">
+                  <div class="subj__bar" aria-hidden="true"><i></i><i></i><i></i><span>bash</span></div>
+                  <div class="subj__art subj__art--term" aria-hidden="true">
+                    <p><b>$</b> ls /home/student</p>
+                    <p class="t-dim">projects&nbsp;&nbsp;notes&nbsp;&nbsp;labs</p>
+                    <p><b>$</b> ps aux | grep java<span class="screen__caret"></span></p>
+                  </div>
+                  <h3>Операционные системы</h3>
+                  <p>Процессы, память, файловые системы и работа в командной строке.</p>
+                </li>
+                <li class="subj subj--ai" data-cmd="ai-tools">
+                  <div class="subj__bar" aria-hidden="true"><i></i><i></i><i></i><span>AI-ассистент</span></div>
+                  <div class="subj__art subj__art--chat" aria-hidden="true">
+                    <span class="bubble bubble--me">Объясни этот код</span>
+                    <span class="bubble bubble--ai"><i></i><i></i><i></i></span>
+                  </div>
+                  <h3>AI Tools</h3>
+                  <p>Работа с AI-агентами и нейросетями как с инструментом разработчика.</p>
+                </li>
+                <li class="subj subj--math" data-cmd="math-english">
+                  <div class="subj__bar" aria-hidden="true"><i></i><i></i><i></i><span>board</span></div>
+                  <div class="subj__art subj__art--board" aria-hidden="true">
+                    <span class="board__f">O(n log n)</span>
+                    <span class="board__f board__f--2">2<sup>10</sup> = 1024</span>
+                    <span class="board__w">deploy → развернуть</span>
+                  </div>
+                  <h3>Математика и English</h3>
+                  <p>Профессиональная математика для программистов и английский язык для IT.</p>
+                </li>
+              </ol>
+
+              <p class="lab__hint" aria-hidden="true">Листай вниз</p>
             </div>
           </div>
-
-          <section class="roadmap__panel" id="year-panel-1">
-            <h4>1 курс. Основы разработки</h4>
-            <p>В первом семестре ты знакомишься с программированием, вебом и устройством компьютеров. Вот профильные предметы этого семестра.</p>
-          <div class="cards">
-            <article class="card">
-              <div class="card__icon"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></div>
-              <h5>Frontend</h5>
-              <p>Вёрстка и интерфейсы на HTML, CSS и JavaScript. Делаешь сайты, которые удобно открывать с телефона.</p>
-            </article>
-            <article class="card">
-              <div class="card__icon"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg></div>
-              <h5>Java и Backend</h5>
-              <p>Программирование на Java: логика, структуры данных, ООП. Основа для серверной разработки.</p>
-            </article>
-            <article class="card">
-              <div class="card__icon"><svg class="ic" aria-hidden="true"><use href="#i-network"/></svg></div>
-              <h5>Компьютерные сети</h5>
-              <p>Как устроен интернет: протоколы, адресация, как данные доходят от сервера до браузера.</p>
-            </article>
-            <article class="card">
-              <div class="card__icon"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></div>
-              <h5>Операционные системы</h5>
-              <p>Процессы, память, файловые системы и работа в командной строке.</p>
-            </article>
-            <article class="card">
-              <div class="card__icon"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></div>
-              <h5>AI Tools</h5>
-              <p>Работа с AI-агентами и нейросетями как с инструментом разработчика.</p>
-            </article>
-            <article class="card">
-              <div class="card__icon"><svg class="ic" aria-hidden="true"><use href="#i-math"/></svg></div>
-              <h5>Математика и English</h5>
-              <p>Профессиональная математика для программистов и английский язык для IT.</p>
-            </article>
-          </div>
-          </section>
-
-          <section class="roadmap__panel" id="year-panel-2">
-            <h4>2 курс. Углублённое изучение разработки</h4>
-            <p>В программе продолжаются углублённые дисциплины по разработке ПО. Актуальный список предметов второго курса можно уточнить у колледжа.</p>
-            <a class="roadmap__link" href="#contacts">Связаться с колледжем</a>
-          </section>
-
-          <section class="roadmap__panel" id="year-panel-3">
-            <h4>3 курс. Завершающий год обучения</h4>
-            <p>Программа длится три года. Список профильных предметов последнего курса можно уточнить у колледжа.</p>
-            <a class="roadmap__link" href="#contacts">Связаться с колледжем</a>
-          </section>
         </div>
       </div>
     </section>
