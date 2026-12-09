@@ -264,125 +264,137 @@ if (lab && !reducedMotion.matches) initLab(lab);
 function initLab(root) {
   const sticky = root.querySelector(".lab__sticky");
   const stage = root.querySelector(".lab__stage");
+  const laptop = root.querySelector(".laptop");
   const body = root.querySelector(".laptop__body");
   const lid = root.querySelector(".laptop__lid");
+  const word = root.querySelector(".lab__word");
   const cmd = root.querySelector("[data-lab-cmd]");
-  const wins = Array.from(root.querySelectorAll(".subj"));
-  const wide = window.matchMedia("(min-width: 1024px) and (min-height: 640px)");
+  const subjects = Array.from(root.querySelectorAll(".subj"));
+  const steps = Array.from(root.querySelectorAll(".lab__steps li"));
+  const wide = window.matchMedia("(min-width: 1024px) and (min-height: 600px)");
 
-  // Финальные места окон вокруг ноутбука (от центра сцены 1200×760)
+  // Места окон вокруг ноутбука, от центра холста 1440×860
   const slots = [
-    { x: -415, y: -250, ry: 16 },
-    { x: 415, y: -250, ry: -16 },
-    { x: -455, y: 12, ry: 22 },
-    { x: 455, y: 12, ry: -22 },
-    { x: -430, y: 250, ry: 16 },
-    { x: 430, y: 250, ry: -16 },
+    { x: -530, y: -205, ry: 14 },
+    { x: 530, y: -205, ry: -14 },
+    { x: -565, y: 40, ry: 18 },
+    { x: 565, y: 40, ry: -18 },
+    { x: -530, y: 285, ry: 14 },
+    { x: 530, y: 285, ry: -14 },
   ];
-  const origin = { x: 0, y: -110 }; // центр экрана ноутбука
+  const origin = { x: 0, y: -90 }; // центр экрана ноутбука
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   const easeInOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const fix = (n, d = 2) => n.toFixed(d);
 
   let pinned = false;
-  let mouse = { x: 0, y: 0 };
-  let smooth = { x: 0, y: 0 };
-  let frame = 0;
   let visible = false;
-  let lastCmd = "";
+  let frame = 0;
+  let current = -2;
+  const mouse = { x: 0, y: 0 };
+  const smooth = { x: 0, y: 0 };
 
   root.classList.add("lab--js");
 
-  // --- Обычный режим: открыть крышку и перевернуть окна при появлении ---
+  // Обычный режим: крышка открывается и окна переворачиваются при появлении
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      if (entry.target.classList.contains("laptop")) root.classList.add("is-open");
+      if (entry.target === laptop) root.classList.add("is-open");
       else entry.target.classList.add("is-in");
       io.unobserve(entry.target);
     }
-  }, { threshold: .35 });
-  io.observe(root.querySelector(".laptop"));
-  wins.forEach((win) => io.observe(win));
+  }, { threshold: .3 });
+  io.observe(laptop);
+  subjects.forEach((el) => io.observe(el));
 
   function layout() {
     pinned = wide.matches;
     root.classList.toggle("lab--pinned", pinned);
     if (!pinned) {
-      for (const el of [body, lid, ...wins]) el.removeAttribute("style");
-      wins.forEach((win) => win.classList.remove("is-current"));
+      for (const el of [body, lid, word, ...subjects]) el.removeAttribute("style");
+      stage.style.removeProperty("--lab-scale");
       return;
     }
-    const scale = Math.min(1, sticky.clientWidth / 1220, sticky.clientHeight / 780);
-    stage.style.setProperty("--lab-scale", scale.toFixed(3));
-    render();
+    const scale = Math.min(sticky.clientWidth / 1440, sticky.clientHeight / 860, 2.4);
+    stage.style.setProperty("--lab-scale", fix(scale, 4));
+    requestRender();
   }
 
   function render() {
+    frame = 0;
     if (!pinned) return;
     const rect = root.getBoundingClientRect();
     const total = root.offsetHeight - sticky.offsetHeight;
     const top = parseFloat(getComputedStyle(sticky).top) || 0;
     const p = clamp((top - rect.top) / total);
 
-    smooth.x += (mouse.x - smooth.x) * .08;
-    smooth.y += (mouse.y - smooth.y) * .08;
+    smooth.x += (mouse.x - smooth.x) * .1;
+    smooth.y += (mouse.y - smooth.y) * .1;
 
     // Крышка и камера
-    const open = easeInOut(clamp(p / .17));
-    lid.style.setProperty("--lid", `${-88 + 98 * open}deg`);
-    body.style.setProperty("--cam", `${-34 + 12 * open + smooth.y * 4}deg`);
-    body.style.setProperty("--tilt", `${smooth.x * 9}deg`);
-    body.style.setProperty("--zoom", (.88 + .12 * open).toFixed(3));
-    lid.style.setProperty("--screen-on", clamp((open - .6) / .4).toFixed(2));
-    stage.style.setProperty("--hint", clamp(1 - p * 10).toFixed(2));
+    const open = easeInOut(clamp(p / .16));
+    lid.style.transform = `rotateX(${fix(-87 + 95 * open)}deg)`;
+    body.style.transform = `rotateX(${fix(-38 + 20 * open + smooth.y * 3)}deg) rotateY(${fix(smooth.x * 8)}deg) scale(${fix(.9 + .1 * open, 3)})`;
+    word.style.transform = `translate3d(${fix(smooth.x * -18)}px, ${fix(smooth.y * -10 + (1 - open) * 30)}px, 0)`;
 
-    // Окна
-    let current = -1;
-    wins.forEach((win, i) => {
-      const start = .2 + i * .11;
-      const k = clamp((p - start) / .16);
+    // Окна вылетают из экрана по очереди
+    let active = -1;
+    subjects.forEach((el, i) => {
+      const k = clamp((p - (.19 + i * .115)) / .15);
       const e = easeOut(k);
       const s = slots[i];
-      const arc = Math.sin(Math.PI * e) * -70;
-      const x = origin.x + (s.x - origin.x) * e + smooth.x * 14 * e;
-      const y = origin.y + (s.y - origin.y) * e + arc + smooth.y * 10 * e;
-      const z = 40 - 40 * e;
-      const ry = s.ry * e + smooth.x * 6;
-      const rx = (1 - e) * 25 - smooth.y * 4;
-      const sc = .16 + .84 * e;
-      win.style.opacity = clamp(k * 5).toFixed(2);
-      win.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      win.style.visibility = k > 0 ? "visible" : "hidden";
-      if (k > .05) current = i;
+      const x = origin.x + (s.x - origin.x) * e + smooth.x * 12 * e;
+      const y = origin.y + (s.y - origin.y) * e - Math.sin(Math.PI * e) * 60 + smooth.y * 8 * e;
+      const z = 120 * (1 - e);
+      const ry = s.ry * e + smooth.x * 5 * e;
+      const rx = 22 * (1 - e) - smooth.y * 3 * e;
+      el.style.transform = `translate3d(${fix(x, 1)}px, ${fix(y, 1)}px, ${fix(z, 1)}px) rotateX(${fix(rx)}deg) rotateY(${fix(ry)}deg) scale(${fix(.18 + .82 * e, 3)})`;
+      el.style.opacity = fix(clamp(k * 4));
+      el.style.visibility = k > 0 ? "visible" : "hidden";
+      if (k > .05) active = i;
     });
-    wins.forEach((win, i) => win.classList.toggle("is-current", i === current && p < .97));
 
-    const name = current < 0 ? "course-1" : wins[current].dataset.cmd;
-    if (name !== lastCmd) { cmd.textContent = name; lastCmd = name; }
+    if (active !== current) {
+      current = active;
+      subjects.forEach((el, i) => el.classList.toggle("is-current", i === active));
+      steps.forEach((el, i) => {
+        el.classList.toggle("is-current", i === active);
+        el.classList.toggle("is-done", i < active);
+      });
+      cmd.textContent = active < 0 ? "course-1" : subjects[active].dataset.cmd;
+    }
+
+    // Пока мышь «доезжает» — продолжаем кадры, потом останавливаемся
+    if (Math.abs(mouse.x - smooth.x) > .002 || Math.abs(mouse.y - smooth.y) > .002) requestRender();
   }
 
-  function loop() {
-    render();
-    frame = visible && pinned ? requestAnimationFrame(loop) : 0;
+  function requestRender() {
+    if (!frame && pinned && visible) frame = requestAnimationFrame(render);
   }
-  function start() { if (!frame && visible && pinned) frame = requestAnimationFrame(loop); }
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    start();
+    requestRender();
   }).observe(root);
 
+  window.addEventListener("scroll", requestRender, { passive: true });
   sticky.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse") return;
     const r = sticky.getBoundingClientRect();
     mouse.x = ((event.clientX - r.left) / r.width) * 2 - 1;
     mouse.y = ((event.clientY - r.top) / r.height) * 2 - 1;
+    requestRender();
   });
-  sticky.addEventListener("pointerleave", () => { mouse = { x: 0, y: 0 }; });
+  sticky.addEventListener("pointerleave", () => {
+    mouse.x = 0;
+    mouse.y = 0;
+    requestRender();
+  });
 
-  wide.addEventListener("change", () => { layout(); start(); });
+  wide.addEventListener("change", layout);
   window.addEventListener("resize", layout);
   layout();
 }

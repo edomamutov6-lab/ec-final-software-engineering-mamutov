@@ -30,7 +30,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -40,8 +40,8 @@
       <div class="intro-loader__seal">
         <img src="assets/logo.png" alt="" width="96" height="96">
       </div>
-      <strong>Light Academy</strong>
-      <span>College of Engineering</span>
+      <strong>Engineering College</strong>
+      <span>Light Academy</span>
       <div class="intro-loader__line"></div>
     </div>
   </div>
@@ -61,6 +61,7 @@
     <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
     <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h9l4 2v16"/><path d="M3 21h18M12 12h.01"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
@@ -75,9 +76,9 @@
   <!-- Шапка -->
   <header class="header header--hero" id="top">
     <div class="container header__inner">
-      <a class="brand" href="#top" aria-label="Light Academy College of Engineering — на главную">
+      <a class="brand" href="#top" aria-label="Engineering College Light Academy — на главную">
         <img class="brand__logo" src="assets/logo.png" alt="" width="44" height="44">
-        <span class="brand__text"><b>Light Academy</b><span>College of Engineering</span></span>
+        <span class="brand__text"><b>Engineering College</b><span>Light Academy</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Основное меню">
         <a href="#program">Программа</a>
@@ -139,19 +140,33 @@
     </section>
 
     <!-- Программа -->
-    <section class="section" id="program">
+    <section class="section program" id="program">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Программа</p>
-          <h2>Чему ты научишься</h2>
-          <p class="section__lead">От первой веб-страницы до серверной логики. Учимся на английском и русском, с практикой на каждой паре.</p>
-        </div>
-
         <div class="lab" data-lab>
           <div class="lab__sticky">
             <div class="lab__stage">
+              <div class="lab__head section__head">
+                <p class="eyebrow">Программа · 1 курс</p>
+                <h2>Чему ты научишься</h2>
+                <p class="section__lead">От первой веб-страницы до серверной логики. Учимся на английском и русском, с практикой на каждой паре.</p>
+              </div>
+
+              <div class="lab__backdrop" aria-hidden="true">
+                <span class="lab__word">CODE</span>
+                <span class="glyph glyph--1">&lt;/&gt;</span>
+                <span class="glyph glyph--2">{ }</span>
+                <span class="glyph glyph--3">=&gt;</span>
+                <span class="glyph glyph--4">;</span>
+                <span class="glyph glyph--5">01</span>
+                <span class="glyph glyph--6">( )</span>
+                <span class="glyph glyph--7">#</span>
+                <span class="glyph glyph--8">[ ]</span>
+              </div>
+
               <div class="laptop" aria-hidden="true">
                 <div class="laptop__body">
+                  <div class="laptop__base"><div class="laptop__keys"></div><div class="laptop__pad"></div></div>
+                  <div class="laptop__front"></div>
                   <div class="laptop__lid">
                     <div class="laptop__back"><span class="laptop__logo">LA</span></div>
                     <div class="laptop__screen">
@@ -163,13 +178,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="laptop__base">
-                    <div class="laptop__keys"></div>
-                    <div class="laptop__pad"></div>
-                  </div>
-                  <div class="laptop__front"></div>
                 </div>
-                <div class="laptop__shadow"></div>
               </div>
 
               <ol class="lab__subjects">
@@ -232,7 +241,12 @@
                 </li>
               </ol>
 
-              <p class="lab__hint" aria-hidden="true">Листай вниз</p>
+              <div class="lab__foot" aria-hidden="true">
+                <ol class="lab__steps">
+                  <li>Frontend</li><li>Java</li><li>Сети</li><li>ОС</li><li>AI</li><li>Math &amp; English</li>
+                </ol>
+              </div>
+              <a class="lab__skip" href="#why">Пропустить <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </div>
@@ -279,6 +293,58 @@
             <p>Студенты участвуют в конкурсах, питчингах и инкубаторах.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Преподаватели -->
+    <section class="section" id="teachers">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Преподаватели</p>
+          <h2>Кто тебя учит</h2>
+          <p class="section__lead">У каждого профильного предмета свой преподаватель, а рядом — куратор, который помогает с учёбой и планами.</p>
+        </div>
+
+        <ul class="teachers">
+          <li class="teacher reveal">
+            <div class="teacher__photo" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg><span>photo.jpg</span></div>
+            <p class="teacher__role">Frontend</p>
+            <h3>[уточнить]</h3>
+          </li>
+          <li class="teacher reveal">
+            <div class="teacher__photo" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg><span>photo.jpg</span></div>
+            <p class="teacher__role">Java и Backend</p>
+            <h3>[уточнить]</h3>
+          </li>
+          <li class="teacher reveal">
+            <div class="teacher__photo" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg><span>photo.jpg</span></div>
+            <p class="teacher__role">Компьютерные сети</p>
+            <h3>[уточнить]</h3>
+          </li>
+          <li class="teacher reveal">
+            <div class="teacher__photo" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg><span>photo.jpg</span></div>
+            <p class="teacher__role">Операционные системы</p>
+            <h3>[уточнить]</h3>
+          </li>
+          <li class="teacher reveal">
+            <div class="teacher__photo" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg><span>photo.jpg</span></div>
+            <p class="teacher__role">AI Tools</p>
+            <h3>[уточнить]</h3>
+          </li>
+          <li class="teacher reveal">
+            <div class="teacher__photo" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg><span>photo.jpg</span></div>
+            <p class="teacher__role">Математика и English</p>
+            <h3>[уточнить]</h3>
+          </li>
+          <li class="teacher teacher--curator reveal">
+            <svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>
+            <div>
+              <p class="teacher__role">Куратор</p>
+              <h3>Advisory hour и College Counseling</h3>
+              <p>Еженедельная встреча с куратором: учёба, планы, вопросы — всё можно обсудить.</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -523,31 +589,34 @@
           <h2>Приходи знакомиться</h2>
         </div>
 
-        <div class="contacts">
-          <a class="contact reveal" href="https://www.google.com/maps/search/?api=1&query=%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C+%D1%83%D0%BB.+%D0%A1%D1%83%D1%85%D1%8D-%D0%91%D0%B0%D1%82%D0%BE%D1%80%D0%B0%2C+23" target="_blank" rel="noopener">
-            <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
-            <span class="contact__label">Адрес</span>
-            <span class="contact__value">ул. Сухэ-Батора, 23, 6-й мкр, Бишкек</span>
-            <span class="contact__more">Открыть на карте <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="contact reveal" href="tel:+996755990550">
-            <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
-            <span class="contact__label">Телефон</span>
-            <span class="contact__value">+996 755 990 550</span>
-            <span class="contact__more">Позвонить <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="contact reveal" href="mailto:lightacademy.college@gmail.com">
-            <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>
-            <span class="contact__label">Email</span>
-            <span class="contact__value">lightacademy.college@gmail.com</span>
-            <span class="contact__more">Написать <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="contact reveal" href="https://www.instagram.com/engineering.college.la/" target="_blank" rel="noopener">
-            <svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg>
-            <span class="contact__label">Instagram</span>
-            <span class="contact__value">@engineering.college.la</span>
-            <span class="contact__more">Подписаться <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
+        <div class="contact-card reveal">
+          <div class="contact-card__bar" aria-hidden="true"><i></i><i></i><i></i><span>contacts.txt</span></div>
+          <ul class="contact-list">
+            <li>
+              <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span class="contact__label">Адрес</span>
+              <span class="contact__value">ул. Сухэ-Батора, 23, 6-й мкр, Бишкек</span>
+              <a class="contact__more" href="https://www.google.com/maps/search/?api=1&query=%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C+%D1%83%D0%BB.+%D0%A1%D1%83%D1%85%D1%8D-%D0%91%D0%B0%D1%82%D0%BE%D1%80%D0%B0%2C+23" target="_blank" rel="noopener">Открыть на карте <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+              <span class="contact__label">Телефон</span>
+              <span class="contact__value">+996 755 990 550</span>
+              <a class="contact__more" href="tel:+996755990550">Позвонить <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>
+              <span class="contact__label">Email</span>
+              <span class="contact__value">lightacademy.college<wbr>@gmail.com</span>
+              <a class="contact__more" href="mailto:lightacademy.college@gmail.com">Написать <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg>
+              <span class="contact__label">Instagram</span>
+              <span class="contact__value">@engineering.college.la</span>
+              <a class="contact__more" href="https://www.instagram.com/engineering.college.la/" target="_blank" rel="noopener">Подписаться <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -557,7 +626,7 @@
     <div class="container footer__inner">
       <div class="brand brand--footer">
         <img class="brand__logo" src="assets/logo.png" alt="" width="40" height="40" loading="lazy">
-        <span class="brand__text"><b>Light Academy</b><span>College of Engineering</span></span>
+        <span class="brand__text"><b>Engineering College</b><span>Light Academy</span></span>
       </div>
       <p>© <span id="year">2026</span> Инженерный колледж Light Academy · Software Engineering</p>
       <a href="#top" class="footer__top">Наверх ↑</a>
