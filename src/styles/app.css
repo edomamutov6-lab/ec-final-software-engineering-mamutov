@@ -389,8 +389,48 @@ html.intro-pending body { background: var(--paper); }
   .intro-loader, .intro-logo-flight { display: none !important; }
 }
 
-/* обёртки первого экрана (название+кнопки и сцена) пока не влияют на сетку */
+/* ===== Первый экран: сцена на весь экран (от 1280px) =====
+   На телефоне, планшете и узком ноутбуке (до 1280px) — прежняя карточка: название, кнопки, сцена, плашки.
+   На десктопе сцена идёт от края до края и от самого верха (шапка лежит поверх неба) — ничего её не закрывает.
+   Название с кнопками — полосой сразу под сценой: слева крупный заголовок, справа подпись и кнопки.
+   (Пробовали карточку с названием на небе — она закрывала студента во время анимации.)
+   Сцена сохраняет 16:9 целиком, без обрезки: студент, надпись, облака и самолёт привязаны
+   к картинке в процентах. (Пробовали обрезать небо, чтобы сцена влезала в высоту экрана, —
+   тогда самолёт с баннером и облака резались краем или летели на фоне зданий.) */
 .hero__frame, .hero__copy { display: contents; }
+@media (min-width: 1280px) {
+  .hero { padding-top: 0; }
+  .hero__stage {
+    /* отступ как у содержимого шапки — название и плашки стоят ровно под логотипом.
+       100cqi = ширина всего первого экрана (он container). 100% тут нельзя: у элемента сетки
+       проценты считаются от его колонки */
+    --hero-inset: max(var(--gutter), calc((100cqi - var(--container)) / 2 + var(--space-3) + var(--border-w)));
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "scene" "copy" "facts";
+    padding: 0;
+    background: none; border: 0; border-radius: 0; box-shadow: none;
+  }
+  .hero__frame {
+    display: block; grid-area: scene;
+    border-bottom: var(--border);
+  }
+  .hero__frame .hero__scene { border: 0; border-radius: 0; }
+
+  /* Полоса с названием под сценой: заголовок слева, подпись и кнопки справа */
+  .hero__copy {
+    display: grid; grid-area: copy;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title actions" "sub actions";
+    align-items: end; column-gap: var(--space-6); row-gap: var(--space-3);
+    padding: var(--space-7) var(--hero-inset) var(--space-5);
+  }
+  .hero__intro { display: contents; }
+  .hero__intro h1 { grid-area: title; padding: 0; }
+  .hero__intro p { grid-area: sub; padding: 0; margin: 0; }
+  .hero__actions { grid-area: actions; padding: 0; justify-content: flex-end; }
+  .hero__facts { padding-inline: var(--hero-inset); }
+}
 
 /* ===== Шрифт заголовков: Martian Mono =====
    Моноширинный шрифт широкий, поэтому заголовки берём в узком начертании (ось ширины wdth)
