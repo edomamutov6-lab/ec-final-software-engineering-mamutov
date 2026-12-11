@@ -151,6 +151,9 @@
   aspect-ratio: 16 / 9;
   background: var(--paper-soft); border-bottom: var(--border);
 }
+.ncard__img, .article__img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.ncard__img { border-bottom: var(--border); }
+.article__img { border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 .ncard__ph .ic, .article__ph .ic, .pcard__ph .ic { --ic: 36px; }
 .ncard__ph b, .article__ph b { font: 800 var(--fs-l)/1 var(--f-head); }
 .ncard__body { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-5); }

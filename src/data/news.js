@@ -1,10 +1,30 @@
 // Новости и события. Факты — из legacy/docs/SRS.md (достижения студентов).
 // Точных дат колледж не дал, поэтому указываем только год.
-// TODO: заменить на реальные данные — добавить точные даты и фото (public/news/<id>.webp).
+// Фото (public/news/) и новость ICPC — с официального сайта колледжа
+// (репозиторий engineering-college-la/ec_webpage).
+// TODO: заменить на реальные данные — добавить точные даты и фото остальных новостей.
 
 export const newsCategories = ['Все', 'Победы', 'Стартапы', 'События']
 
 export const news = [
+  {
+    id: 'icpc-2026',
+    category: 'Победы',
+    year: 2026,
+    tag: 'ICPC Kyrgyzstan 2026',
+    icon: 'trophy',
+    photo: {
+      src: '/news/icpc-2026.webp',
+      alt: 'Команда EC_CompetitivePromptEngineers с дипломами на награждении ICPC Kyrgyzstan 2026',
+    },
+    title: 'Студенты Software Engineering вышли в финал ICPC NERC',
+    short: 'Команда EC_CompetitivePromptEngineers заняла 12 место из 50 на ICPC Kyrgyzstan Regional Contest 2026.',
+    body: [
+      'ICPC Kyrgyzstan Regional Contest 2026 прошёл 31 октября – 1 ноября 2026 года. Команда колледжа EC_CompetitivePromptEngineers решила 4 задачи и заняла 12 место среди 50 команд.',
+      'В команде — студенты направления Software Engineering Айтмырза Дастанбеков, Данияр Абдылдабеков и Артур Камбаров. Участникам 16–18 лет.',
+      'Это место даёт право выступить в следующем этапе — финале Северной Евразии (NERC), одна из площадок которого находится в Алматы. Студенты колледжа вышли в следующий этап ICPC впервые.',
+    ],
+  },
   {
     id: 'kit-forum-2026',
     category: 'Победы',
@@ -25,6 +45,10 @@ export const news = [
     year: 2026,
     tag: 'EXPO 2026',
     icon: 'rocket',
+    photo: {
+      src: '/news/expo-2026.webp',
+      alt: 'Студенты выступают на сцене выставки EXPO 2026 «Жаштар Стартаптары»',
+    },
     title: '«Прорыв года» на выставке «Жаштар Стартаптары»',
     short: 'Команда Enactus EC получила награду «Прорыв года» с проектами EcoBrew и EasyGO.',
     body: [

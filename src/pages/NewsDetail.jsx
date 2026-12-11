@@ -26,10 +26,14 @@ function NewsDetail() {
             {item.year && <span>{item.year}</span>}
           </p>
           <h1>{item.title}</h1>
-          <div className="article__ph" aria-hidden="true">
-            <Icon name={item.icon} />
-            {item.year && <b>{item.year}</b>}
-          </div>
+          {item.photo ? (
+            <img className="article__img" src={item.photo.src} alt={item.photo.alt} />
+          ) : (
+            <div className="article__ph" aria-hidden="true">
+              <Icon name={item.icon} />
+              {item.year && <b>{item.year}</b>}
+            </div>
+          )}
           <div className="article__body">
             {item.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

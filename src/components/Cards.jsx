@@ -30,10 +30,14 @@ export function TeacherCard({ teacher }) {
 export function NewsCard({ item }) {
   return (
     <li className="ncard">
-      <div className="ncard__ph" aria-hidden="true">
-        <Icon name={item.icon} />
-        {item.year && <b>{item.year}</b>}
-      </div>
+      {item.photo ? (
+        <img className="ncard__img" src={item.photo.src} alt={item.photo.alt} loading="lazy" decoding="async" />
+      ) : (
+        <div className="ncard__ph" aria-hidden="true">
+          <Icon name={item.icon} />
+          {item.year && <b>{item.year}</b>}
+        </div>
+      )}
       <div className="ncard__body">
         <p className="ncard__meta">
           <span className="ncard__cat">{item.category}</span>
