@@ -1,0 +1,71 @@
+/* Дизайн-токены — см. docs/BRAND.md. В style.css используются только они. */
+:root {
+  /* Цвета */
+  --ink: #111114;          /* обводка, текст, тёмные секции */
+  --ink-2: #4B4B57;        /* второстепенный текст на светлом */
+  --ink-soft: #1D1D22;     /* карточки и окна на тёмном */
+  --ink-line: #34343C;     /* детали иллюстраций на тёмном */
+  --paper: #F3F2ED;        /* основной фон, текст на тёмном */
+  --paper-2: #B9B8B0;      /* второстепенный текст на тёмном */
+  --paper-soft: #EAE7DD;   /* фон «soft»-секций */
+  --surface: #FFFFFF;      /* фон карточек на светлом */
+  --accent: #FAC43B;       /* жёлтый — только акценты */
+  --accent-soft: #FDEBB8;  /* мягкая подсветка (выделенная опция) */
+  --success: #1E7F46;
+  --error: #C62828;
+
+  /* Обводка, тень, радиус */
+  --border-w: 2px;
+  --border: var(--border-w) solid var(--ink);
+  --border-inverse: var(--border-w) solid var(--paper);
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-hover: 6px 6px 0 var(--ink);
+  --shadow-inverse: 4px 4px 0 var(--paper);
+  --shadow-inverse-hover: 6px 6px 0 var(--accent);
+  --shadow-accent: 4px 4px 0 var(--accent);
+  --radius: 14px;          /* один радиус для карточек, кнопок, полей */
+  --radius-s: 8px;         /* мелкие детали внутри карточек */
+  --radius-pill: 999px;    /* только точки и чипы */
+  --lift: translate(-2px, -2px);
+
+  /* Шрифты */
+  --f-head: "Unbounded", system-ui, sans-serif;
+  --f-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace; /* только «терминалы» */
+  --fs-xs: 13px;
+  --fs-s: 15px;
+  --fs-m: 17px;
+  --fs-l: 20px;
+  --fs-xl: 28px;
+  --fs-2xl: clamp(32px, 5vw, 56px);
+  --fs-hero: clamp(40px, 7vw, 88px);
+  --lh: 1.6;
+  --lh-tight: 1.15;
+
+  /* Отступы */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --section-pad: clamp(64px, 10vw, 120px);
+  --gutter: 20px;
+  --gap: var(--space-5);
+
+  /* Раскладка */
+  --container: 1200px;
+  --header-h: 72px;
+  --mark: 44px;
+  --ic: 20px;
+  --ic-stroke: 2;
+  --tap: 48px;
+  --tap-lg: 56px;   /* закреплённая кнопка на телефоне */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t: .2s;
+}
+@media (min-width: 768px) { :root { --gutter: 32px; } }
+@media (min-width: 1024px) { :root { --header-h: 88px; } }
