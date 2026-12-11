@@ -1,7 +1,27 @@
+# Секреты
 .env
 .env.*
+
+# Зависимости и сборка
 node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Логи
+*.log
+npm-debug.log*
+
+# Системные и редакторы
 .DS_Store
 Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Локальные настройки Claude Code
 .claude/launch.json
 .claude/settings.local.json
+
+# Справочная копия статичного сайта (не коммитим — перенесён в src/)
+site/
