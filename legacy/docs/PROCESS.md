@@ -2,7 +2,7 @@
 
 Отчёт о работе: что делали по шагам, какие промпты давали агенту, какие команды запускали, как проверяли. Все шаги подтверждены коммитами, ссылки на них есть в таблице в конце.
 
-**Команда:** Mamutov Eldiyar, Darbanov Bekbo (SE-1-25)
+**Команда:** Mamutov Eldiyar (SE-1-25)
 **AI-агент:** Claude Code (desktop app)
 **Подход курса:** сначала собираем «пакет проекта» (требования, дизайн, правила, скиллы), а промпт — последний шаг.
 
@@ -115,4 +115,4 @@ npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a codex -
 | [a16bd96](https://github.com/edomamutov6-lab/ec-software-engineering/commit/a16bd96) | 29.11.2026 | Страница защиты (demo/) |
 | [affa0df](https://github.com/edomamutov6-lab/ec-software-engineering/commit/affa0df) | 29.11.2026 | Ссылки на GitHub Pages |
 | [6eec7c3](https://github.com/edomamutov6-lab/ec-software-engineering/commit/6eec7c3) | 29.11.2026 | Исправление загрузки скриншотов |
-| [c00c8fa](https://github.com/edomamutov6-lab/ec-software-engineering/commit/c00c8fa) | 29.11.2026 | Напарник Darbanov Bekbo в команде |
+| [c00c8fa](https://github.com/edomamutov6-lab/ec-software-engineering/commit/c00c8fa) | 29.11.2026 | Состав команды в README |

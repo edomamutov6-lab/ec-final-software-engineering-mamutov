@@ -1,7 +1,7 @@
 # SRS — сайт направления Software Engineering
 **Light Academy College of Engineering (E|C), Бишкек**
 
-Команда: Mamutov Eldiyar, Darbanov Bekbo (SE-1-25) · Курс Web & Internet Technologies · Версия 2 (после ревью, см. [srs-review.md](srs-review.md)) · Интервью: [srs-interview.md](srs-interview.md)
+Команда: Mamutov Eldiyar (SE-1-25) · Курс Web & Internet Technologies · Версия 2 (после ревью, см. [srs-review.md](srs-review.md)) · Интервью: [srs-interview.md](srs-interview.md)
 
 > Всё, что команда не подтвердила, помечено `[для уточнения]`. Агент не должен это додумывать.
 

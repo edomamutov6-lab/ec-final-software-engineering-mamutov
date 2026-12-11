@@ -1,7 +1,7 @@
 # Интервью с AI-агентом для SRS v1
 
 **Дата:** 2 декабря 2026 · **Агент:** Claude Code (Claude Opus 5.5), новая сессия
-**Команда:** Mamutov Eldiyar, Darbanov Bekbo
+**Команда:** Mamutov Eldiyar
 
 ## Как проходило
 1. Агент прочитал задание на OCS и репозиторий проекта (сайт, `docs/SRS.md` версии 1.0, `CLAUDE.md`, `README.md`).
