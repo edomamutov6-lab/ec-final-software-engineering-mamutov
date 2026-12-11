@@ -389,6 +389,9 @@ html.intro-pending body { background: var(--paper); }
   .intro-loader, .intro-logo-flight { display: none !important; }
 }
 
+/* обёртки первого экрана (название+кнопки и сцена) пока не влияют на сетку */
+.hero__frame, .hero__copy { display: contents; }
+
 /* ===== Шрифт заголовков: Martian Mono =====
    Моноширинный шрифт широкий, поэтому заголовки берём в узком начертании (ось ширины wdth)
    и разрешаем перенос по слогам с дефисом — иначе на телефоне длинные слова рвутся посередине. */

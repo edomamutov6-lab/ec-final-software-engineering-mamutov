@@ -41,36 +41,42 @@ function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__stage">
-        <div className="hero__intro">
-          <h1 id="hero-title">Программная инженерия</h1>
-          <p>EC College · Инженерный колледж Light Academy · Бишкек</p>
-        </div>
-        <div className="hero__actions">
-          <Link className="btn btn--primary hero__apply" to="/admission#apply">
-            Поступить <Icon name="arrow" />
-          </Link>
-          <Link className="btn btn--secondary hero__program" to="/curriculum">
-            Смотреть программу <Icon name="arrow" />
-          </Link>
-        </div>
-        <div className="hero__scene" ref={sceneRef}>
-          <img className="hero__art" src={campus} alt="Студент колледжа на фоне кампуса" fetchPriority="high" />
-          <div className="hero__sky" aria-hidden="true">
-            <img className="hero__cloud hero__cloud--near" src={cloud} alt="" />
-            <img className="hero__cloud hero__cloud--far" src={cloud} alt="" />
-            <div className="hero__flight">
-              <img className="hero__aircraft" src={flight} alt="" />
-              <img className="hero__banner" src={flight} alt="" />
-            </div>
+        {/* Название и кнопки. На телефоне — над сценой, на десктопе — полосой под сценой */}
+        <div className="hero__copy">
+          <div className="hero__intro">
+            <h1 id="hero-title">Программная инженерия</h1>
+            <p>EC College · Инженерный колледж Light Academy · Бишкек</p>
           </div>
-          <span className="hero__word" aria-hidden="true">
-            SOFTWARE
-          </span>
-          <div className="hero__student" aria-hidden="true">
-            <img className="hero__student-body" src={studentImg} alt="" width="661" height="1120" />
-            <img className="hero__student-arm" src={studentImg} alt="" width="661" height="1120" />
-            <img className="hero__student-leg hero__student-leg--back" src={studentImg} alt="" width="661" height="1120" />
-            <img className="hero__student-leg hero__student-leg--front" src={studentImg} alt="" width="661" height="1120" />
+          <div className="hero__actions">
+            <Link className="btn btn--primary hero__apply" to="/admission#apply">
+              Поступить <Icon name="arrow" />
+            </Link>
+            <Link className="btn btn--secondary hero__program" to="/curriculum">
+              Смотреть программу <Icon name="arrow" />
+            </Link>
+          </div>
+        </div>
+        {/* Сцена во всю ширину экрана (на десктопе), пропорция 16:9 */}
+        <div className="hero__frame">
+          <div className="hero__scene" ref={sceneRef}>
+            <img className="hero__art" src={campus} alt="Студент колледжа на фоне кампуса" fetchPriority="high" />
+            <div className="hero__sky" aria-hidden="true">
+              <img className="hero__cloud hero__cloud--near" src={cloud} alt="" />
+              <img className="hero__cloud hero__cloud--far" src={cloud} alt="" />
+              <div className="hero__flight">
+                <img className="hero__aircraft" src={flight} alt="" />
+                <img className="hero__banner" src={flight} alt="" />
+              </div>
+            </div>
+            <span className="hero__word" aria-hidden="true">
+              SOFTWARE
+            </span>
+            <div className="hero__student" aria-hidden="true">
+              <img className="hero__student-body" src={studentImg} alt="" width="661" height="1120" />
+              <img className="hero__student-arm" src={studentImg} alt="" width="661" height="1120" />
+              <img className="hero__student-leg hero__student-leg--back" src={studentImg} alt="" width="661" height="1120" />
+              <img className="hero__student-leg hero__student-leg--front" src={studentImg} alt="" width="661" height="1120" />
+            </div>
           </div>
         </div>
         <ul className="hero__facts">
