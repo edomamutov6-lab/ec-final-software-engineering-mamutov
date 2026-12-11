@@ -93,26 +93,26 @@ npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a codex -
 
 ## История коммитов (доказательство по шагам)
 
-Полная история: https://github.com/edomamutov6-lab/ec-software-engineering/commits/main
+Полная история: https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commits/main
 
 | Коммит | Дата | Что сделано |
 |---|---|---|
-| [7f59f52](https://github.com/edomamutov6-lab/ec-software-engineering/commit/7f59f52) | 29.11.2026 | README и .gitignore |
-| [4b4c344](https://github.com/edomamutov6-lab/ec-software-engineering/commit/4b4c344) | 29.11.2026 | SRS — требования и проверенный контент |
-| [10224ac](https://github.com/edomamutov6-lab/ec-software-engineering/commit/10224ac) | 29.11.2026 | Брендбук и design tokens |
-| [8cffbd9](https://github.com/edomamutov6-lab/ec-software-engineering/commit/8cffbd9) | 29.11.2026 | Правила для AI-агента (CLAUDE.md) |
-| [7fa6645](https://github.com/edomamutov6-lab/ec-software-engineering/commit/7fa6645) | 29.11.2026 | План работы |
-| [41fcc89](https://github.com/edomamutov6-lab/ec-software-engineering/commit/41fcc89) | 29.11.2026 | Разметка страницы и логотип |
-| [f989d9b](https://github.com/edomamutov6-lab/ec-software-engineering/commit/f989d9b) | 29.11.2026 | Стили и адаптив по BRAND.md |
-| [335ea52](https://github.com/edomamutov6-lab/ec-software-engineering/commit/335ea52) | 29.11.2026 | Меню, анимации и форма заявки |
-| [1766bf3](https://github.com/edomamutov6-lab/ec-software-engineering/commit/1766bf3) | 29.11.2026 | Наивная версия (одна фраза, без правок) |
-| [7571c04](https://github.com/edomamutov6-lab/ec-software-engineering/commit/7571c04) | 29.11.2026 | Домашка 1 — скриншот и 10 проблем |
-| [8e51dfd](https://github.com/edomamutov6-lab/ec-software-engineering/commit/8e51dfd) | 29.11.2026 | Отметить выполненные шаги в плане |
-| [df0938c](https://github.com/edomamutov6-lab/ec-software-engineering/commit/df0938c) | 29.11.2026 | Установка 3 скиллов |
-| [2067fac](https://github.com/edomamutov6-lab/ec-software-engineering/commit/2067fac) | 29.11.2026 | Правки по web-design-guidelines |
-| [b001c91](https://github.com/edomamutov6-lab/ec-software-engineering/commit/b001c91) | 29.11.2026 | Версия со скиллом frontend-design |
-| [56f4cd5](https://github.com/edomamutov6-lab/ec-software-engineering/commit/56f4cd5) | 29.11.2026 | Домашка 2 — скиллы и скриншоты до/после |
-| [a16bd96](https://github.com/edomamutov6-lab/ec-software-engineering/commit/a16bd96) | 29.11.2026 | Страница защиты (demo/) |
-| [affa0df](https://github.com/edomamutov6-lab/ec-software-engineering/commit/affa0df) | 29.11.2026 | Ссылки на GitHub Pages |
-| [6eec7c3](https://github.com/edomamutov6-lab/ec-software-engineering/commit/6eec7c3) | 29.11.2026 | Исправление загрузки скриншотов |
-| [c00c8fa](https://github.com/edomamutov6-lab/ec-software-engineering/commit/c00c8fa) | 29.11.2026 | Состав команды в README |
+| [7f59f52](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/7f59f52) | 29.11.2026 | README и .gitignore |
+| [4b4c344](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/4b4c344) | 29.11.2026 | SRS — требования и проверенный контент |
+| [10224ac](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/10224ac) | 29.11.2026 | Брендбук и design tokens |
+| [8cffbd9](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/8cffbd9) | 29.11.2026 | Правила для AI-агента (CLAUDE.md) |
+| [7fa6645](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/7fa6645) | 29.11.2026 | План работы |
+| [41fcc89](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/41fcc89) | 29.11.2026 | Разметка страницы и логотип |
+| [f989d9b](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/f989d9b) | 29.11.2026 | Стили и адаптив по BRAND.md |
+| [335ea52](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/335ea52) | 29.11.2026 | Меню, анимации и форма заявки |
+| [1766bf3](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/1766bf3) | 29.11.2026 | Наивная версия (одна фраза, без правок) |
+| [7571c04](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/7571c04) | 29.11.2026 | Домашка 1 — скриншот и 10 проблем |
+| [8e51dfd](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/8e51dfd) | 29.11.2026 | Отметить выполненные шаги в плане |
+| [df0938c](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/df0938c) | 29.11.2026 | Установка 3 скиллов |
+| [2067fac](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/2067fac) | 29.11.2026 | Правки по web-design-guidelines |
+| [b001c91](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/b001c91) | 29.11.2026 | Версия со скиллом frontend-design |
+| [56f4cd5](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/56f4cd5) | 29.11.2026 | Домашка 2 — скиллы и скриншоты до/после |
+| [a16bd96](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/a16bd96) | 29.11.2026 | Страница защиты (demo/) |
+| [affa0df](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/affa0df) | 29.11.2026 | Ссылки на GitHub Pages |
+| [6eec7c3](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/6eec7c3) | 29.11.2026 | Исправление загрузки скриншотов |
+| [c00c8fa](https://github.com/edomamutov6-lab/ec-final-software-engineering-mamutov/commit/c00c8fa) | 29.11.2026 | Состав команды в README |
