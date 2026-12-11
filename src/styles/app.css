@@ -311,9 +311,11 @@
    она переносилась в 3 строки. Оставляем только «EC College»; подпись есть на первом экране и в подвале. */
 @media (min-width: 1280px) {
   .header .brand__text span { display: none; }
-  .header .brand { flex: none; margin-right: var(--space-5); }
+  .header .brand { flex: none; margin-right: auto; }
 }
-@media (min-width: 1280px) and (max-width: 1439px) {
+/* 8 пунктов меню + логотип + кнопка едва помещаются в контейнер 1200px (Geist шире прежнего шрифта),
+   поэтому отступы у пунктов меню на десктопе минимальные */
+@media (min-width: 1280px) {
   .nav { gap: 0; }
   .nav a:not(.btn) { padding-inline: var(--space-1); }
 }
