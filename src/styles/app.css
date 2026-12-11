@@ -386,3 +386,10 @@ html.intro-pending body { background: var(--paper); }
 @media (prefers-reduced-motion: reduce) {
   .intro-loader, .intro-logo-flight { display: none !important; }
 }
+
+/* ===== Шрифт заголовков: Martian Mono =====
+   Моноширинный шрифт широкий, поэтому заголовки берём в узком начертании (ось ширины wdth)
+   и разрешаем перенос по слогам с дефисом — иначе на телефоне длинные слова рвутся посередине. */
+h1, h2, h3, .hero__word, .intro-loader__brand strong, .brand__text b {
+  font-stretch: 87.5%;
+}

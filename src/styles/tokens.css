@@ -29,9 +29,9 @@
   --lift: translate(-2px, -2px);
 
   /* Шрифты */
-  --f-head: "Unbounded", system-ui, sans-serif;
-  --f-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace; /* только «терминалы» */
+  --f-head: "Martian Mono", ui-monospace, Consolas, monospace; /* заголовки — «как код» */
+  --f-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Martian Mono", ui-monospace, Consolas, monospace; /* «терминалы» */
   --fs-xs: 13px;
   --fs-s: 15px;
   --fs-m: 17px;
