@@ -1,57 +1,59 @@
 // Преподаватели направления.
-// TODO: заменить на реальные данные — НЕ ПОДТВЕРЖДЕНО: имена, фото, предметы и тексты about.
-// Тексты about ниже — общие описания предмета, а не факты о реальных людях.
-// Пока у карточки нет имени и фото, на сайте показывается предмет и аккуратная заглушка.
-// Когда данные придут: заполните name, photo (файл в public/teachers/) и about.
+// Фото, имена и должности — с официального сайта колледжа
+// (репозиторий engineering-college-la/ec_webpage, файл TeachersConveyor.jsx).
+// Какие предметы ведут у Software Engineering — со слов студента направления (Mamutov Eldiyar).
+// Карточки без name и photo показываются с иконкой предмета.
 
 export const teachers = [
   {
-    id: 'frontend',
-    name: '',
-    photo: '',
-    subject: 'Frontend: HTML, CSS, JavaScript',
-    about: 'Ведёт веб-программирование: от первой страницы до интерактивных интерфейсов.',
+    id: 'web',
+    name: 'Эльдар Уланов',
+    photo: '/teachers/eldar-ulanov.webp',
+    subject: 'Веб-программирование: HTML, CSS, JavaScript',
+    about: 'Выпускник факультета компьютерных наук, соучредитель IT-компании APRD. Руководил командами, которые делали платформы для здравоохранения, e-commerce и образования.',
     icon: 'code',
   },
   {
     id: 'java',
-    name: '',
-    photo: '',
-    subject: 'Java и Backend',
-    about: 'Учит логике, структурам данных и объектно-ориентированному программированию.',
+    name: 'Нурлан',
+    // TODO: заменить на реальные данные — НЕ ПОДТВЕРЖДЕНО: фамилия и должность (по словам студентов — директор колледжа)
+    photo: '/teachers/nurlan.webp',
+    subject: 'Programming with Java и Backend',
+    about: 'Ведёт программирование на Java и серверную разработку.',
     icon: 'server',
   },
   {
-    id: 'network',
-    name: '',
-    photo: '',
-    subject: 'Компьютерные сети',
-    about: 'Объясняет, как устроен интернет: протоколы, адресация, маршрутизация.',
+    id: 'os-network',
+    name: 'Доолос Айбек уулу',
+    photo: '/teachers/doolos.webp',
+    subject: 'Операционные системы и компьютерные сети',
+    about: 'Заведующий учебной частью колледжа. PhD в области электротехники и компьютерной инженерии (KAUST), бакалавр физики (METU). Автор публикаций в IEEE.',
     icon: 'network',
   },
   {
-    id: 'os',
-    name: '',
-    photo: '',
-    subject: 'Операционные системы',
-    about: 'Процессы, память, файловые системы и работа в командной строке.',
-    icon: 'terminal',
+    id: 'english-zumrad',
+    name: 'Зумрад Уйсал',
+    photo: '/teachers/zumrad-uysal.webp',
+    subject: 'Английский язык, IELTS и SAT',
+    about: 'Более 25 лет в образовании. Магистр педагогики (AUCA), магистр романо-германской филологии (КГНУ).',
+    icon: 'chat',
+  },
+  {
+    id: 'english-jyldyz',
+    name: 'Жылдыз Биигелдиева',
+    photo: '/teachers/jyldyz-biigeldieva.webp',
+    subject: 'Английский язык',
+    about: 'Более 10 лет преподавания в Лаосе, Кыргызстане и США. Прошла Cambridge CELTA. Бакалавр Alatoo International University с золотой медалью.',
+    icon: 'chat',
   },
   {
     id: 'ai',
+    // TODO: заменить на реальные данные — НЕ ПОДТВЕРЖДЕНО: преподаватель предмета
     name: '',
     photo: '',
     subject: 'AI Tools',
     about: 'Показывает, как использовать AI-агентов и нейросети в работе разработчика.',
     icon: 'spark',
-  },
-  {
-    id: 'math-english',
-    name: '',
-    photo: '',
-    subject: 'Математика и English for IT',
-    about: 'Профессиональная математика и английский язык для IT.',
-    icon: 'math',
   },
 ]
 

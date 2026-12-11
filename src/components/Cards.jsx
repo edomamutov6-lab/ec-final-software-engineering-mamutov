@@ -12,7 +12,7 @@ export function TeacherCard({ teacher }) {
     <li className="tcard">
       <div className="tcard__photo">
         {hasProfile ? (
-          <img src={teacher.photo} alt={teacher.name} loading="lazy" width="320" height="320" />
+          <img src={teacher.photo} alt={teacher.name} loading="lazy" width="640" height="800" />
         ) : (
           <span className="tcard__ph" aria-hidden="true">
             <Icon name={teacher.icon} />
