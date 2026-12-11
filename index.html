@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Программная инженерия — EC College</title>
+    <meta name="description" content="Программная инженерия в EC College — Инженерный колледж Light Academy, Бишкек. 3 года, после 9 или 11 класса, без вступительных экзаменов." />
+    <meta name="theme-color" content="#111114" />
+    <meta property="og:title" content="Программная инженерия — EC College" />
+    <meta property="og:description" content="Стань разработчиком: 3 года, после 9 или 11 класса, без экзаменов, ноутбук при поступлении." />
+    <meta property="og:image" content="/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="/ec-college-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <script>
+      // Заставка E|C — только при первой загрузке главной, без #якоря и без «уменьшения движения».
+      // Класс ставим до загрузки React, чтобы первый экран не мелькнул без заставки.
+      if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro-pending')
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
