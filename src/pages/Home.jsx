@@ -69,7 +69,7 @@ function Home() {
           <div className="cta-card">
             <div>
               <p className="eyebrow">Не уверен?</p>
-              <h2>Пройди тест: подходит ли тебе программирование</h2>
+              <h2>Пройди тест: подходит ли тебе програм&shy;мирование</h2>
               <p className="section__lead">7 коротких вопросов — и узнаешь результат.</p>
             </div>
             <div className="cta-card__actions">

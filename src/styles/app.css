@@ -17,7 +17,7 @@
   background: var(--surface);
   border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.page-head h1 { font-size: var(--fs-hero); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.page-head h1 { font-size: var(--fs-hero); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
 @media (min-width: 768px) { .page-head__card { padding: var(--space-7) var(--space-6); } }
 
 .section--tight { padding-block: var(--space-7) var(--section-pad); }
@@ -392,4 +392,10 @@ html.intro-pending body { background: var(--paper); }
    и разрешаем перенос по слогам с дефисом — иначе на телефоне длинные слова рвутся посередине. */
 h1, h2, h3, .hero__word, .intro-loader__brand strong, .brand__text b {
   font-stretch: 87.5%;
+}
+h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+/* hyphens: auto работает не везде (в Chrome на Windows нет русского словаря), поэтому:
+   в самых длинных словах стоит мягкий перенос &shy;, а break-word не даёт слову вылезти за край. */
+@media (max-width: 599px) {
+  .page-head h1 { font-size: clamp(30px, 9vw, 40px); }
 }

@@ -26,7 +26,12 @@ function Quiz() {
 
   return (
     <>
-      <PageHeader eyebrow="Тест" title="Подходит ли тебе программирование?" lead="7 вопросов, отвечай честно — правильных ответов нет." />
+      {/* &shy; — мягкий перенос: на телефоне длинное слово переносится с дефисом */}
+      <PageHeader
+        eyebrow="Тест"
+        title={<>Подходит ли тебе програм&shy;мирование?</>}
+        lead="7 вопросов, отвечай честно — правильных ответов нет."
+      />
       <section className="section section--tight">
         <div className="container">
           <div className="quiz">
