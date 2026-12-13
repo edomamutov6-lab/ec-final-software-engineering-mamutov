@@ -1,12 +1,14 @@
-import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import useCategoryFilter from '../hooks/useCategoryFilter.js'
 import PageHeader from '../components/PageHeader.jsx'
 import FilterBar from '../components/FilterBar.jsx'
 import { NewsCard } from '../components/Cards.jsx'
 import { news, newsCategories } from '../data/news.js'
 
 function News() {
-  const [category, setCategory] = useState('Все')
-  const shown = category === 'Все' ? news : news.filter((n) => n.category === category)
+  const { search } = useLocation()
+  const [category, setCategory] = useCategoryFilter(newsCategories)
+  const shown = category === newsCategories[0] ? news : news.filter((n) => n.category === category)
 
   return (
     <>
@@ -21,7 +23,7 @@ function News() {
           {shown.length ? (
             <ul className="news-grid">
               {shown.map((item) => (
-                <NewsCard key={item.id} item={item} />
+                <NewsCard key={item.id} item={item} listSearch={search} />
               ))}
             </ul>
           ) : (

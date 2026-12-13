@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon.jsx'
 import { college } from '../data/site.js'
 import { validateQuestion } from '../utils/validation.js'
@@ -8,6 +8,21 @@ function ContactForm() {
   const [values, setValues] = useState({ name: '', contact: '', question: '' })
   const [errors, setErrors] = useState({})
   const [done, setDone] = useState(false)
+  const successRef = useRef(null)
+  const restoreFocus = useRef(false)
+
+  useEffect(() => {
+    if (done) successRef.current?.focus()
+    else if (restoreFocus.current) {
+      restoreFocus.current = false
+      document.getElementById('q-name')?.focus()
+    }
+  }, [done])
+
+  const edit = () => {
+    restoreFocus.current = true
+    setDone(false)
+  }
 
   const change = (field) => (e) => {
     const next = { ...values, [field]: e.target.value }
@@ -30,7 +45,7 @@ function ContactForm() {
   if (done) {
     const body = `Имя: ${values.name}\nКонтакт: ${values.contact}\n\n${values.question}`
     return (
-      <div className="success">
+      <div className="success" ref={successRef} tabIndex={-1}>
         <div className="success__icon"><Icon name="check" /></div>
         <h3>Вопрос готов к отправке</h3>
         <p>Нажми кнопку — откроется почта с уже заполненным письмом.</p>
@@ -42,12 +57,15 @@ function ContactForm() {
             <Icon name="mail" /> Отправить письмо
           </a>
         </div>
+        <button className="link-btn" type="button" onClick={edit}>
+          Редактировать вопрос
+        </button>
         <button
           className="link-btn"
           type="button"
           onClick={() => {
             setValues({ name: '', contact: '', question: '' })
-            setDone(false)
+            edit()
           }}
         >
           Задать другой вопрос
@@ -85,7 +103,7 @@ function ContactForm() {
           aria-invalid={Boolean(errors.question)} aria-describedby="qe-question" placeholder="Что хочешь узнать?" />,
       )}
       <button className="btn btn--primary btn--block" type="submit">
-        Задать вопрос <Icon name="arrow" />
+        Подготовить вопрос <Icon name="arrow" />
       </button>
     </form>
   )

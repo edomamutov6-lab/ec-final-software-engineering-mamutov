@@ -21,8 +21,9 @@ function PriceCalc({ onApply }) {
 
   const summary = () => {
     const picked = [...discounts, ...extras].filter((item) => selected.includes(item.id))
-    if (!picked.length) return ''
-    return `Расчёт на сайте: ${picked.map((i) => `${i.name} (${i.usd > 0 ? '' : '−'}${i.label})`).join(', ')} — ≈ ${formatUsd(total)} в год.`
+    const options = picked.map((item) => `${item.name} (${item.usd > 0 ? '' : '−'}${item.label})`)
+    const details = options.length ? ` (${options.join(', ')})` : ''
+    return `Расчёт на сайте: ≈ ${formatUsd(total)} в год${details}.`
   }
 
   return (

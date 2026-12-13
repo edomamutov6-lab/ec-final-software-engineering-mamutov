@@ -3,39 +3,29 @@ import Icon from './Icon.jsx'
 import { college } from '../data/site.js'
 import { majors } from '../data/admission.js'
 import { formatPhone, validateApply } from '../utils/validation.js'
-
-const STORAGE_KEY = 'ec-apply-draft'
-const empty = { name: '', phone: '', grade: '11 класс', major: majors[0], message: '', agree: false }
+import { emptyDraft, grades, readDraft, saveDraft } from '../utils/applyDraft.js'
 
 // Форма заявки. Черновик хранится в localStorage, чтобы не потерять введённое.
 // После проверки — экран «Спасибо» с кнопками отправки в WhatsApp и на email.
-function ApplyForm({ prefillMessage }) {
-  const [data, setData] = useState(() => {
-    try {
-      return { ...empty, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'), agree: false }
-    } catch {
-      return empty
-    }
-  })
+function ApplyForm({ estimate, onRemoveEstimate }) {
+  const [data, setData] = useState(readDraft)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
   const refs = { name: useRef(null), phone: useRef(null), agree: useRef(null) }
   const successRef = useRef(null)
+  const restoreFocus = useRef(false)
 
   // Сохраняем черновик (без галочки согласия)
   useEffect(() => {
-    const draft = { ...data }
-    delete draft.agree
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(draft))
+    saveDraft(data)
   }, [data])
-
-  // Расчёт из калькулятора попадает в поле «Вопрос», если оно пустое
-  useEffect(() => {
-    if (prefillMessage) setData((d) => (d.message.trim() ? d : { ...d, message: prefillMessage }))
-  }, [prefillMessage])
 
   useEffect(() => {
     if (sent) successRef.current?.focus()
+    else if (restoreFocus.current) {
+      restoreFocus.current = false
+      document.getElementById('f-name')?.focus()
+    }
   }, [sent])
 
   const update = (field, value) => {
@@ -63,16 +53,21 @@ function ApplyForm({ prefillMessage }) {
     `Телефон: ${data.phone.trim()}`,
     `Класс: ${data.grade}`,
     `Направление: ${data.major}`,
+    estimate,
     data.message.trim() ? `Вопрос: ${data.message.trim()}` : '',
   ]
     .filter(Boolean)
     .join('\n')
 
-  const again = () => {
-    setData(empty)
-    setErrors({})
+  const edit = () => {
+    restoreFocus.current = true
     setSent(false)
-    localStorage.removeItem(STORAGE_KEY)
+  }
+
+  const again = () => {
+    setData(emptyDraft)
+    setErrors({})
+    edit()
   }
 
   if (sent) {
@@ -97,6 +92,9 @@ function ApplyForm({ prefillMessage }) {
             <Icon name="mail" /> Отправить на email
           </a>
         </div>
+        <button className="link-btn" type="button" onClick={edit}>
+          Редактировать заявку
+        </button>
         <button className="link-btn" type="button" onClick={again}>
           Заполнить заново
         </button>
@@ -145,9 +143,7 @@ function ApplyForm({ prefillMessage }) {
         <div className="field">
           <label htmlFor="f-grade">Класс</label>
           <select id="f-grade" value={data.grade} onChange={(e) => update('grade', e.target.value)}>
-            <option>9 класс</option>
-            <option>11 класс</option>
-            <option>Другое</option>
+            {grades.map((grade) => <option key={grade}>{grade}</option>)}
           </select>
         </div>
         <div className="field">
@@ -173,6 +169,13 @@ function ApplyForm({ prefillMessage }) {
         ></textarea>
       </div>
 
+      {estimate && (
+        <div className="form-estimate">
+          <p>{estimate}</p>
+          <button className="link-btn" type="button" onClick={onRemoveEstimate}>Убрать расчёт</button>
+        </div>
+      )}
+
       <div className={`field field--check${errors.agree ? ' is-invalid' : ''}`}>
         <label className="check">
           <input
@@ -189,7 +192,7 @@ function ApplyForm({ prefillMessage }) {
       </div>
 
       <button className="btn btn--primary btn--lg btn--block" type="submit">
-        Отправить заявку <Icon name="arrow" />
+        Подготовить заявку <Icon name="arrow" />
       </button>
     </form>
   )

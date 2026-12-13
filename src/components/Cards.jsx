@@ -27,7 +27,7 @@ export function TeacherCard({ teacher }) {
 }
 
 // Карточка новости для списка
-export function NewsCard({ item }) {
+export function NewsCard({ item, listSearch }) {
   return (
     <li className="ncard">
       {item.photo ? (
@@ -44,7 +44,9 @@ export function NewsCard({ item }) {
           <span>{item.tag}</span>
         </p>
         <h3>
-          <Link to={`/news/${item.id}`}>{item.title}</Link>
+          <Link to={`/news/${item.id}`} state={listSearch ? { newsListSearch: listSearch } : undefined}>
+            {item.title}
+          </Link>
         </h3>
         <p>{item.short}</p>
         <span className="ncard__more" aria-hidden="true">

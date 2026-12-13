@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
 import { NewsCard } from '../components/Cards.jsx'
 import NotFound from './NotFound.jsx'
@@ -7,18 +7,24 @@ import { news } from '../data/news.js'
 // Динамическая страница одной новости: /news/:id
 function NewsDetail() {
   const { id } = useParams()
+  const { state } = useLocation()
+  const listSearch = state?.newsListSearch
   const item = news.find((n) => n.id === id)
 
   if (!item) return <NotFound />
 
-  const others = news.filter((n) => n.id !== id).slice(0, 3)
+  const otherNews = news.filter((entry) => entry.id !== id)
+  const others = [
+    ...otherNews.filter((entry) => entry.category === item.category),
+    ...otherNews.filter((entry) => entry.category !== item.category),
+  ].slice(0, 3)
 
   return (
     <>
       <article className="section section--tight">
         <div className="container article">
-          <Link className="article__back" to="/news">
-            <Icon name="back" /> Все новости
+          <Link className="article__back" to={{ pathname: '/news', search: listSearch }}>
+            <Icon name="back" /> {listSearch ? 'К списку новостей' : 'Все новости'}
           </Link>
           <p className="ncard__meta">
             <span className="ncard__cat">{item.category}</span>
@@ -47,7 +53,7 @@ function NewsDetail() {
           <h2 className="others__title">Другие новости</h2>
           <ul className="news-grid">
             {others.map((n) => (
-              <NewsCard key={n.id} item={n} />
+              <NewsCard key={n.id} item={n} listSearch={listSearch} />
             ))}
           </ul>
         </div>

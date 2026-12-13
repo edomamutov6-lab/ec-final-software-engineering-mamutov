@@ -1,25 +1,46 @@
-import { useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import Icon from './Icon.jsx'
 import { roadmap } from '../data/curriculum.js'
 
 // Интерактивная дорожная карта: клик по курсу (1, 2, 3) показывает, что известно про этот год.
 function Roadmap() {
-  const [year, setYear] = useState(1)
-  const current = roadmap.find((item) => item.year === year)
+  const [selected, setSelected] = useState(0)
+  const id = useId()
+  const tabs = useRef([])
+  const current = roadmap[selected]
+  const last = roadmap.length - 1
+
+  function onTabKey(event, index) {
+    const destinations = {
+      Home: 0,
+      End: last,
+      ArrowLeft: index === 0 ? last : index - 1,
+      ArrowRight: index === last ? 0 : index + 1,
+    }
+    const next = destinations[event.key]
+    if (typeof next !== 'number') return
+
+    event.preventDefault()
+    setSelected(next)
+    tabs.current[next]?.focus()
+  }
 
   return (
     <div className="roadmap">
       <div className="roadmap__track" role="tablist" aria-label="Курсы">
-        {roadmap.map((item) => (
+        {roadmap.map((item, index) => (
           <button
             key={item.year}
             type="button"
             role="tab"
-            id={`tab-${item.year}`}
-            aria-selected={item.year === year}
-            aria-controls="roadmap-panel"
-            className={`roadmap__step${item.year === year ? ' is-active' : ''}${item.year < year ? ' is-done' : ''}`}
-            onClick={() => setYear(item.year)}
+            id={`${id}-tab-${item.year}`}
+            ref={(element) => { tabs.current[index] = element }}
+            tabIndex={index === selected ? 0 : -1}
+            aria-selected={index === selected}
+            aria-controls={`${id}-panel`}
+            className={`roadmap__step${index === selected ? ' is-active' : ''}${index < selected ? ' is-done' : ''}`}
+            onClick={() => setSelected(index)}
+            onKeyDown={(event) => onTabKey(event, index)}
           >
             <span className="roadmap__dot">{item.year}</span>
             <span className="roadmap__label">{item.year} курс</span>
@@ -30,7 +51,7 @@ function Roadmap() {
         </span>
       </div>
 
-      <div className="roadmap__panel" role="tabpanel" id="roadmap-panel" aria-labelledby={`tab-${year}`}>
+      <div className="roadmap__panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${current.year}`} tabIndex={0}>
         <h3>{current.title}</h3>
         <p className="roadmap__lead">{current.lead}</p>
         {current.items.length > 0 ? (

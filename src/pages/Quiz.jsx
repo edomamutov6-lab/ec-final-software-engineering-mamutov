@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
 import Icon from '../components/Icon.jsx'
@@ -6,22 +6,35 @@ import { quizQuestions, quizResults } from '../data/quiz.js'
 
 // Тест «Подходит ли тебе программирование?»: вопрос за вопросом, в конце — результат
 function Quiz() {
-  const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState([])
+  const headingRef = useRef(null)
+  const focusHeading = useRef(false)
 
-  const finished = step >= quizQuestions.length
+  const step = answers.length
+  const finished = step === quizQuestions.length
   const score = answers.reduce((sum, points) => sum + points, 0)
-  const max = quizQuestions.length * 2
-  const result = quizResults.find((r) => score >= r.min)
+  const max = quizQuestions.reduce((sum, question) => sum + Math.max(...question.answers.map((answer) => answer.points)), 0)
+  const result = quizResults.find((entry) => score >= entry.min)
 
-  const choose = (points) => {
+  useEffect(() => {
+    if (!focusHeading.current) return
+    focusHeading.current = false
+    headingRef.current?.focus()
+  }, [step])
+
+  const advance = (points) => {
+    focusHeading.current = true
     setAnswers([...answers, points])
-    setStep(step + 1)
+  }
+
+  const goBack = () => {
+    focusHeading.current = true
+    setAnswers(answers.slice(0, -1))
   }
 
   const restart = () => {
+    focusHeading.current = true
     setAnswers([])
-    setStep(0)
   }
 
   return (
@@ -30,13 +43,20 @@ function Quiz() {
       <PageHeader
         eyebrow="Тест"
         title={<>Подходит ли тебе програм&shy;мирование?</>}
-        lead="7 вопросов, отвечай честно — правильных ответов нет."
+        lead={`${quizQuestions.length} вопросов. Отвечай честно — правильных ответов нет.`}
       />
       <section className="section section--tight">
         <div className="container">
           <div className="quiz">
-            <div className="quiz__progress" aria-hidden="true">
-              <i style={{ width: `${(Math.min(step, quizQuestions.length) / quizQuestions.length) * 100}%` }}></i>
+            <div
+              className="quiz__progress"
+              role="progressbar"
+              aria-label="Отвечено на вопросы"
+              aria-valuemin={0}
+              aria-valuemax={quizQuestions.length}
+              aria-valuenow={step}
+            >
+              <i style={{ width: `${(step / quizQuestions.length) * 100}%` }}></i>
             </div>
 
             {!finished ? (
@@ -44,10 +64,10 @@ function Quiz() {
                 <p className="quiz__count">
                   Вопрос {step + 1} из {quizQuestions.length}
                 </p>
-                <h2>{quizQuestions[step].q}</h2>
+                <h2 ref={headingRef} tabIndex={-1}>{quizQuestions[step].q}</h2>
                 <div className="quiz__answers">
                   {quizQuestions[step].answers.map((answer) => (
-                    <button key={answer.text} type="button" className="quiz__answer" onClick={() => choose(answer.points)}>
+                    <button key={answer.text} type="button" className="quiz__answer" onClick={() => advance(answer.points)}>
                       {answer.text}
                     </button>
                   ))}
@@ -56,21 +76,18 @@ function Quiz() {
                   <button
                     type="button"
                     className="link-btn"
-                    onClick={() => {
-                      setAnswers(answers.slice(0, -1))
-                      setStep(step - 1)
-                    }}
+                    onClick={goBack}
                   >
                     Назад
                   </button>
                 )}
               </div>
             ) : (
-              <div className="quiz__card quiz__result" aria-live="polite">
-                <p className="quiz__count">
+              <div className="quiz__card quiz__result">
+                <p className="quiz__count" id="quiz-score">
                   Твой результат: {score} из {max}
                 </p>
-                <h2>{result.title}</h2>
+                <h2 ref={headingRef} tabIndex={-1} aria-describedby="quiz-score">{result.title}</h2>
                 <p>{result.text}</p>
                 <div className="quiz__actions">
                   <Link className="btn btn--primary" to="/admission#apply">

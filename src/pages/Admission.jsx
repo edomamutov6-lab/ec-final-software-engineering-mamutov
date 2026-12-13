@@ -63,7 +63,7 @@ function Admission() {
         </div>
       </section>
 
-      <section className="section section--dark" id="apply">
+      <section className="section section--dark" id="apply" tabIndex={-1}>
         <div className="container apply">
           <div className="apply__text">
             <p className="eyebrow eyebrow--dark">Заявка</p>
@@ -76,7 +76,7 @@ function Admission() {
             </ul>
           </div>
           <div className="form-card">
-            <ApplyForm prefillMessage={calcNote} />
+            <ApplyForm estimate={calcNote} onRemoveEstimate={() => setCalcNote('')} />
           </div>
         </div>
       </section>

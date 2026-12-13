@@ -109,6 +109,14 @@
 
 /* ===== Фильтр ===== */
 .filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
+.catalog-search {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 32rem;
+  margin-bottom: var(--space-4);
+}
+.catalog-search > p { margin: 0; }
+
 .filter__btn {
   display: inline-flex; align-items: center; gap: var(--space-2);
   min-height: 44px; padding: 0 var(--space-4);
@@ -285,6 +293,16 @@
 
 /* ===== Тест ===== */
 .quiz { max-width: 760px; margin-inline: auto; display: grid; gap: var(--space-5); }
+.form-estimate {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--paper-soft);
+  border: var(--border);
+  border-radius: var(--radius-s);
+}
+
 .quiz__progress { height: 12px; background: var(--surface); border: var(--border); border-radius: var(--radius-pill); overflow: hidden; }
 .quiz__progress i { display: block; height: 100%; background: var(--accent); transition: width .4s var(--ease); }
 .quiz__card { display: grid; gap: var(--space-4); padding: var(--space-6) var(--space-5); }
@@ -462,3 +480,34 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 @media (min-width: 768px) {
   .gallery { grid-template-columns: repeat(2, 1fr); }
 }
+
+.gallery__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.gallery__open:focus-visible { outline-offset: -5px; }
+.gallery-viewer {
+  width: min(56rem, calc(100% - 2 * var(--gutter)));
+  max-height: calc(100dvh - 2 * var(--gutter));
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--paper);
+}
+.gallery-viewer::backdrop { background: rgb(17 17 20 / 82%); }
+.gallery-viewer__close { display: flex; justify-content: flex-end; margin-bottom: var(--space-3); }
+.gallery-viewer__photo { margin: 0; }
+.gallery-viewer__photo img {
+  display: block;
+  width: 100%;
+  max-height: 62dvh;
+  object-fit: contain;
+  background: var(--ink);
+}
+.gallery-viewer__photo figcaption { padding-block: var(--space-3); }
+.gallery-viewer__controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }

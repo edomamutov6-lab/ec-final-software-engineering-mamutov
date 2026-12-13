@@ -1,4 +1,4 @@
-// Кнопки-фильтры по категории. Выбранная категория хранится у родителя (useState).
+// Кнопки-фильтры по категории. Выбранную категорию передаёт родитель.
 function FilterBar({ options, value, onChange, label = 'Фильтр по категории', counts }) {
   return (
     <div className="filter" role="group" aria-label={label}>
